@@ -88,6 +88,24 @@ window.QP_PRODUCT_CATEGORIES = [
         url: "https://kernel.quantaprism.com/",
         comingSoon: true,
       },
+      {
+        id: "investifyai",
+        name: "InvestifyAI",
+        icon: "₹",
+        summary:
+          "Compare bank FDs and RDs, post office schemes, liquid funds and every way to own gold (coins, ETFs, gold funds, Sovereign Gold Bonds and jewellers' gold savings schemes) for your amount and time: money at the end after tax and inflation, lock-in and risk, with the source of every rate. For learning only, not investment advice.",
+        url: "https://invest.quantaprism.com/",
+        comingSoon: true,
+      },
+      {
+        id: "flexifyai",
+        name: "FlexifyAI",
+        icon: "✚",
+        summary:
+          "A stretching and posture coach in your browser: your camera's 33 body points in 3D check each stretch as you hold it and give simple form hints, with step-by-step lessons on the spine. The video never leaves your device. A learning aid, not medical advice.",
+        url: "https://flexify.quantaprism.com/",
+        comingSoon: true,
+      },
     ],
   },
   {
