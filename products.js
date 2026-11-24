@@ -104,7 +104,6 @@ window.QP_PRODUCT_CATEGORIES = [
         summary:
           "A stretching and posture coach in your browser: your camera's 33 body points in 3D check each stretch as you hold it and give simple form hints, with step-by-step lessons on the spine. The video never leaves your device. A learning aid, not medical advice.",
         url: "https://flexify.quantaprism.com/",
-        comingSoon: true,
       },
     ],
   },
