@@ -93,7 +93,7 @@ window.QP_PRODUCT_CATEGORIES = [
         name: "InvestifyAI",
         icon: "₹",
         summary:
-          "Compare bank FDs and RDs, post office schemes, liquid funds and every way to own gold (coins, ETFs, gold funds, Sovereign Gold Bonds and jewellers' gold savings schemes) for your amount and time: money at the end after tax and inflation, lock-in and risk, with the source of every rate. For learning only, not investment advice.",
+          "Learn how saving and investing work, in plain words and pictures: calculators for SIPs, step-up SIPs, lump sums and compounding on your own numbers, and guides to demat accounts, index funds, costs, tax on shares and the warning signs of scams. Comparisons with live bank, fund and gold data are coming soon, once the data owners agree. For learning only, not investment advice.",
         url: "https://invest.quantaprism.com/",
       },
       {
