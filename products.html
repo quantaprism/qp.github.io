@@ -1,382 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="QuantaPrism products: software you can run in your browser, with hardware and other products to follow."
-    />
-    <title>QuantaPrism | Products</title>
-    <style>
-      :root {
-        --bg: #000;
-        --fg: #fff;
-        --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-        --gap: 120px;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantaPrism | Products</title>
+  <meta name="description" content="QuantaPrism products you can open in the browser, and what is still on the way.">
+  <meta name="theme-color" content="#07111F">
+  <link rel="icon" href="assets/quanta-logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #07111f;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --muted: #4c5d73;
+      --line: rgba(7, 17, 31, 0.12);
+      --cyan: #7dd3fc;
+      --teal: #5eead4;
+      --violet: #a78bfa;
+      --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
 
-      * { box-sizing: border-box; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.5;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    h1, h2, h3, p { margin: 0; overflow-wrap: break-word; }
 
-      html { scroll-behavior: smooth; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
 
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font-family: var(--font);
-        font-size: 17px;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-      }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 247, 251, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .spectrum { height: 3px; background: linear-gradient(90deg, var(--cyan), var(--teal), var(--violet)); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: 18px;
+    }
+    .brand img { width: 36px; height: 36px; }
+    .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 14px; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #fff;
+    }
+    .pill:hover { background: transparent; color: var(--ink); }
 
-      a { color: inherit; text-decoration: none; }
-      img { max-width: 100%; display: block; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(40px, 6vw, 64px);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      font-weight: 700;
+      max-width: 12em;
+    }
+    h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; font-weight: 600; }
+    .intro { padding: 64px 0 8px; }
+    .intro p { margin-top: 18px; max-width: 38ch; color: var(--muted); font-size: 19px; }
+    .jumps { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .jumps a {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .jumps a:hover { border-color: var(--ink); }
 
-      .container {
-        width: min(1120px, calc(100% - 48px));
-        margin: 0 auto;
-      }
+    .note {
+      margin-top: 22px;
+      max-width: 62ch;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .note a { text-decoration: underline; text-underline-offset: 3px; }
 
-      /* Header */
-      header {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        background: var(--bg);
-        border-bottom: 1px solid var(--fg);
-      }
+    .group { padding: 48px 0 8px; }
+    .group header p { margin-top: 8px; color: var(--muted); max-width: 46ch; }
 
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 72px;
-        gap: 24px;
-      }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    a.card:hover { border-color: var(--ink); }
+    .card.soon { background: transparent; }
+    .mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--teal);
+    }
+    .mark svg { width: 22px; height: 22px; }
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .card h3 { font-size: 22px; letter-spacing: -0.02em; }
+    .card p { color: var(--muted); font-size: 16px; }
+    .go { margin-top: auto; padding-top: 8px; font-weight: 600; }
 
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-      }
+    .hardware {
+      margin: 48px 0 72px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 22px;
+      padding: 28px;
+    }
+    .hardware p { color: #b7c4d6; margin-top: 8px; max-width: 46ch; }
+    .hardware a {
+      flex: none;
+      border: 1px solid #fff;
+      padding: 12px 16px;
+      font-weight: 600;
+    }
+    .hardware a:hover { background: #fff; color: var(--ink); }
 
-      .brand-mark {
-        width: 36px;
-        height: 36px;
-        object-fit: cover;
-        filter: grayscale(1) contrast(1.2) invert(1);
-      }
+    footer { background: var(--ink); color: #d5deea; padding: 36px 0; font-size: 13px; }
+    footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #d5deea; text-decoration: underline; text-underline-offset: 3px; }
 
-      .brand-text {
-        display: flex;
-        flex-direction: column;
-        line-height: 1.1;
-      }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .hardware { flex-direction: column; align-items: flex-start; }
+      .nav { flex-wrap: wrap; padding: 12px 0; min-height: 0; }
+      .nav-links { width: 100%; }
+      .intro { padding-top: 36px; }
+      h1 { font-size: clamp(34px, 10vw, 48px); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="spectrum"></div>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/quanta-logo.svg" alt="">
+        QuantaPrism
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="products.html" aria-current="page">Products</a>
+        <a href="software-portfolio.html">Software</a>
+        <a href="hardware-portfolio.html">Hardware</a>
+      </nav>
+      <a class="pill" href="contact.html">Contact</a>
+    </div>
+  </header>
 
-      .brand-text strong {
-        font-size: 20px;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-      }
-
-      .brand-text span {
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        margin-top: 2px;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 28px;
-        font-size: 14px;
-      }
-
-      .nav-links a:hover { text-decoration: underline; }
-
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        border: 1px solid var(--fg);
-        padding: 8px 16px;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        white-space: nowrap;
-      }
-
-      .pill:hover { background: var(--fg); color: var(--bg); }
-
-      /* Type */
-      .eyebrow {
-        display: block;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        margin-bottom: 24px;
-      }
-
-      h1 {
-        font-size: clamp(44px, 5.6vw, 76px);
-        font-weight: 700;
-        line-height: 1.04;
-        letter-spacing: -0.035em;
-        margin: 0 0 32px;
-      }
-
-      h2 {
-        font-size: clamp(32px, 4vw, 48px);
-        font-weight: 600;
-        line-height: 1.1;
-        letter-spacing: -0.025em;
-        margin: 0;
-      }
-
-      h3 {
-        font-size: 22px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-        line-height: 1.25;
-        margin: 0 0 12px;
-      }
-
-      p { margin: 0; }
-
-      /* Layout */
-      section {
-        padding: var(--gap) 0;
-        border-top: 1px solid var(--fg);
-      }
-
-      .hero { border-top: 0; }
-      .hero p { font-size: 19px; max-width: 640px; }
-
-      .section-head {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        align-items: end;
-        gap: 64px;
-        margin-bottom: 72px;
-      }
-
-      .section-head p { font-size: 19px; max-width: 520px; }
-
-      .product-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 64px;
-      }
-
-      .card {
-        display: flex;
-        flex-direction: column;
-        border-top: 1px solid var(--fg);
-        padding-top: 32px;
-      }
-
-      .card-icon {
-        display: block;
-        font-size: 28px;
-        line-height: 1;
-        margin-bottom: 24px;
-      }
-
-      .card p { font-size: 16px; }
-
-      .product-link {
-        display: inline-block;
-        margin-top: 20px;
-        font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-
-      .demo-banner {
-        border: 1px solid #fbbf24;
-        color: #fde68a;
-        padding: 16px 20px;
-        margin-top: 40px;
-        font-size: 15px;
-        max-width: 760px;
-      }
-
-      .demo-banner a { text-decoration: underline; text-underline-offset: 3px; }
-
-      .coming-soon {
-        border-top: 1px solid var(--fg);
-        padding-top: 32px;
-        font-size: 16px;
-      }
-
-      .coming-soon a {
-        display: inline-block;
-        margin-top: 20px;
-        font-weight: 600;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
-
-      /* Footer */
-      footer {
-        background: var(--fg);
-        color: var(--bg);
-        padding: 48px 0;
-        font-size: 13px;
-      }
-
-      @media (max-width: 900px) {
-        :root { --gap: 80px; }
-
-        .section-head,
-        .product-grid { grid-template-columns: 1fr; }
-
-        .section-head { gap: 24px; margin-bottom: 48px; }
-        .product-grid { gap: 48px; }
-        .nav-links { display: none; }
-        .hero p { font-size: 18px; }
-        .pill { padding: 8px 12px; font-size: 11px; }
-      }
-      footer .policy-links { margin-top: 10px; }
-      footer .policy-links a { text-decoration: underline; text-underline-offset: 3px; }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <a href="index.html" class="brand" aria-label="QuantaPrism Network home">
-          <img class="brand-mark" src="assets/quantaprism.png" alt="QuantaPrism Network logo" />
-          <span class="brand-text">
-            <strong>QuantaPrism</strong>
-            <span>Products</span>
-          </span>
-        </a>
-
-        <nav class="nav-links" aria-label="Product categories" id="category-nav"></nav>
-
-        <a class="pill" href="index.html">Home</a>
-      </div>
-    </header>
-
-    <main class="container">
-      <section class="hero">
+  <main>
+    <div class="container">
+      <section class="intro">
         <div class="eyebrow">Products</div>
-        <h1>QuantaPrism products.</h1>
-        <p>
-          Software you can run in your browser today, with hardware and other products to follow. Open a product to use it
-          here on quantaprism.com, signed in with your own account.
-        </p>
-        <p class="demo-banner" id="demoBanner" hidden>
-          <strong>Demo mode.</strong> Payments currently run in Razorpay test mode: no real money is charged. Pay with Razorpay's test
-          cards or test UPI IDs to try plans and credits. See our <a href="refund.html">Refund Policy</a> and <a href="terms.html">Terms</a>.
-        </p>
+        <h1>Open a product. Or see what is next.</h1>
+        <p>Each product runs in the browser. Open ones are ready. The rest are listed so you know they are coming.</p>
+        <div class="jumps" id="jumps"></div>
+        <p class="note" id="demoBanner" hidden>Payments are in test mode, so no real money is charged. See the <a href="refund.html">refund page</a>.</p>
       </section>
-
       <div id="categories"></div>
+    </div>
+  </main>
 
-      <noscript>
-        <section>
-          <h2>Software products</h2>
-          <p>Coming soon except CinefyAI and BookifyAI:</p>
-          <p>
-            <a class="product-link" href="https://cinefy.quantaprism.com/">CinefyAI</a> ·
-            OSifyAI ·
-            NetifyAI ·
-            ShowifyAI ·
-            ScormifyAI ·
-            CodifyAI ·
-            <a class="product-link" href="https://book.quantaprism.com/">BookifyAI</a> ·
-            KernelifyAI
-          </p>
-        </section>
-        <section>
-          <h2>CinefyAI studios</h2>
-          <p>
-            <a class="product-link" href="https://song.quantaprism.com/">Song Studio</a> ·
-            <a class="product-link" href="https://story.quantaprism.com/">Story &amp; Video Studio</a> ·
-            <a class="product-link" href="https://animate.quantaprism.com/">Animation &amp; Avatar Studio</a> ·
-            <a class="product-link" href="https://explain.quantaprism.com/">Explainer Studio</a> ·
-            <a class="product-link" href="https://dub.quantaprism.com/">Voice &amp; Dubbing Studio</a> ·
-            <a class="product-link" href="https://edit.quantaprism.com/">Edit &amp; Publish</a>
-          </p>
-        </section>
-      </noscript>
-    </main>
+  <footer>
+    <div class="container">
+      <div>© 2026 Quantaprism Network (OPC) Pvt Ltd.</div>
+      <div>
+        <a href="terms.html">Terms</a>
+        · <a href="privacy.html">Privacy</a>
+        · <a href="refund.html">Refunds</a>
+        · <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </footer>
 
-    <footer>
-      <div class="container">© 2026 QuantaPrism Network. Software networking, embedded systems, automation, and transformation.<nav class="policy-links" aria-label="Policies"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></nav></div>
-    </footer>
+  <script src="products.js"></script>
+  <script>
+    (function () {
+      document.getElementById("demoBanner").hidden = window.QP_PAYMENTS_MODE !== "test";
+      const root = document.getElementById("categories");
+      const jumps = document.getElementById("jumps");
 
-    <script src="products.js"></script>
-    <script>
-      (function () {
-        document.getElementById("demoBanner").hidden = window.QP_PAYMENTS_MODE !== "test";
-        const nav = document.getElementById("category-nav");
-        const root = document.getElementById("categories");
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text) node.textContent = text;
+        return node;
+      }
 
-        function el(tag, className, text) {
-          const node = document.createElement(tag);
-          if (className) node.className = className;
-          if (text) node.textContent = text;
-          return node;
-        }
+      function shortName(name) {
+        return name.split(" (")[0];
+      }
 
-        for (const category of window.QP_PRODUCT_CATEGORIES) {
-          const navLink = el("a", "", category.title);
-          navLink.href = "#" + category.id;
-          nav.appendChild(navLink);
+      const icons = {
+        "genai-video-studio": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9.2v5.6l5-2.8z"/>',
+        "aibuildos": '<path d="M12 3l8 4-8 4-8-4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/>',
+        "ixflextopology": '<circle cx="6" cy="12" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 12h6M14.2 8.6 8.8 11M14.2 15.4 8.8 13"/>',
+        "demobot-ai": '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M8 21h8M12 17v4"/><path d="M10 10.2v3.6l3.2-1.8z"/>',
+        "demobot-acadtutorial": '<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16l5 3 5-3v-4.5"/>',
+        "codifyai": '<path d="M8 8 4 12l4 4M16 8l4 4-4 4M13 6l-2 12"/>',
+        "bookifyai": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.2A2.5 2.5 0 0 1 6.5 17H20"/>',
+        "kernelifyai": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+        "investifyai": '<path d="M4 19V5M4 19h16"/><path d="M7 14l4-4 3 2 5-6"/>',
+        "flexifyai": '<circle cx="12" cy="4.5" r="1.7"/><path d="M12 6.4v5.2M7 10l5 1.6L17 10M8.5 19.5 12 12l3.5 7.5"/>',
+        "cinefy-song": '<path d="M9 17V6l9-2v11"/><circle cx="7" cy="17" r="2.2"/><circle cx="16" cy="15" r="2.2"/>',
+        "cinefy-story": '<rect x="3" y="5" width="7.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="7.5" height="14" rx="1.5"/>',
+        "cinefy-animate": '<circle cx="12" cy="9" r="3"/><path d="M6 19c1.3-3 3.4-4.5 6-4.5s4.7 1.5 6 4.5"/>',
+        "cinefy-explain": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h6M7 11h10"/>',
+        "cinefy-dub": '<rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M8.5 20.5h7"/>',
+        "cinefy-edit": '<circle cx="6" cy="6.5" r="2.2"/><circle cx="6" cy="17.5" r="2.2"/><path d="M8.2 8 20 17.2M8.2 16 20 6.8"/>'
+      };
 
-          const section = el("section");
-          section.id = category.id;
+      function iconFor(id) {
+        const mark = el("div", "mark");
+        mark.setAttribute("aria-hidden", "true");
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "currentColor");
+        svg.setAttribute("stroke-width", "1.8");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        svg.innerHTML = icons[id] || '<circle cx="12" cy="12" r="4"/>';
+        mark.appendChild(svg);
+        return mark;
+      }
 
-          const head = el("div", "section-head");
-          const titles = el("div");
-          titles.appendChild(el("div", "eyebrow", category.title));
-          titles.appendChild(el("h2", "", category.heading));
-          head.appendChild(titles);
-          head.appendChild(el("p", "", category.intro));
-          section.appendChild(head);
+      function cardFor(product) {
+        const open = (product.url || product.link) && !product.comingSoon;
+        const card = el(open ? "a" : "article", "card" + (open ? "" : " soon"));
+        if (open) card.href = product.url ? "product.html?id=" + encodeURIComponent(product.id) : product.link;
+        card.appendChild(iconFor(product.id));
+        card.appendChild(el("div", "status", open ? "Open" : "Coming soon"));
+        card.appendChild(el("h3", "", shortName(product.name)));
+        card.appendChild(el("p", "", product.line || product.summary));
+        card.appendChild(el("span", "go", open ? "Open →" : "Not open yet"));
+        return card;
+      }
 
-          if (category.products.length === 0) {
-            const soon = el("div", "coming-soon", "Coming soon.");
-            if (category.more) {
-              soon.appendChild(document.createElement("br"));
-              const more = el("a", "", category.more.label);
-              more.href = category.more.href;
-              soon.appendChild(more);
-            }
-            section.appendChild(soon);
-          } else {
-            const grid = el("div", "product-grid");
-            for (const product of category.products) {
-              const card = el("article", "card");
-              card.appendChild(el("div", "card-icon", product.icon || "◆"));
-              card.appendChild(el("h3", "", product.name));
-              card.appendChild(el("p", "", product.summary));
-              if ((product.url || product.link) && !product.comingSoon) {
-                const open = el("a", "product-link", "Open " + product.name + " →");
-                open.href = product.url ? "product.html?id=" + encodeURIComponent(product.id) : product.link;
-                card.appendChild(open);
-              } else {
-                card.appendChild(el("p", "product-link", "Coming soon"));
-              }
-              grid.appendChild(card);
-            }
-            section.appendChild(grid);
-          }
-          root.appendChild(section);
-        }
+      function addGroup(id, title, intro, products) {
+        if (!products.length) return;
+        const jump = el("a", "", title);
+        jump.href = "#" + id;
+        jumps.appendChild(jump);
 
-        // The sections exist only now, so jump to a #category link again.
-        if (location.hash) {
-          const target = document.getElementById(location.hash.slice(1));
-          if (target) target.scrollIntoView();
-        }
-      })();
-    </script>
-  </body>
+        const section = el("section", "group");
+        section.id = id;
+        const head = el("header");
+        head.appendChild(el("h2", "", title));
+        head.appendChild(el("p", "", intro));
+        section.appendChild(head);
+        const grid = el("div", "grid");
+        for (const product of products) grid.appendChild(cardFor(product));
+        section.appendChild(grid);
+        root.appendChild(section);
+      }
+
+      const software = window.QP_PRODUCT_CATEGORIES.find((c) => c.id === "software");
+      const studios = window.QP_PRODUCT_CATEGORIES.find((c) => c.id === "cinefy-studios");
+      const hardware = window.QP_PRODUCT_CATEGORIES.find((c) => c.id === "hardware");
+
+      if (software) {
+        addGroup("open", "Open now", "Ready to use in the browser.", software.products.filter((p) => !p.comingSoon));
+        addGroup("soon", "Coming soon", "Named here so the catalog is clear. They are not open yet.", software.products.filter((p) => p.comingSoon));
+      }
+      if (studios) {
+        addGroup("studios", "Inside CinefyAI", "Six studios. One sign-in, one credit wallet, one media library.", studios.products);
+      }
+
+      if (hardware && hardware.more) {
+        const band = el("section", "hardware");
+        band.id = "hardware";
+        const copy = el("div");
+        copy.appendChild(el("h2", "", "Hardware"));
+        copy.appendChild(el("p", "", "Board, IoT, and SoC design is available now. Hardware products are not in the catalog yet."));
+        band.appendChild(copy);
+        const more = el("a", "", "Hardware portfolio");
+        more.href = hardware.more.href;
+        band.appendChild(more);
+        root.appendChild(band);
+        const jump = el("a", "", "Hardware");
+        jump.href = "#hardware";
+        jumps.appendChild(jump);
+      }
+
+      if (location.hash) {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target) target.scrollIntoView();
+      }
+    })();
+  </script>
+</body>
 </html>

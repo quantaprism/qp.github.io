@@ -1,92 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Terms of Service for QuantaPrism's online products." />
-    <title>QuantaPrism | Terms of Service</title>
-    <link rel="stylesheet" href="assets/policy.css" />
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <a href="index.html" class="brand" aria-label="QuantaPrism home">
-          <img src="assets/quantaprism.png" alt="" />
-          <span>QuantaPrism</span>
-        </a>
-        <nav class="nav-links" aria-label="Policies">
-          <a href="products.html">Products</a>
-          <a href="terms.html" aria-current="page">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="refund.html">Refunds</a>
-          <a href="contact.html">Contact</a>
-        </nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantaPrism | Terms</title>
+  <meta name="description" content="Plain terms for using QuantaPrism products, from Quantaprism Network (OPC) Pvt Ltd, Bangalore.">
+  <meta name="theme-color" content="#07111F">
+  <link rel="icon" href="assets/quanta-logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #07111f;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --muted: #4c5d73;
+      --line: rgba(7, 17, 31, 0.12);
+      --cyan: #7dd3fc;
+      --teal: #5eead4;
+      --violet: #a78bfa;
+      --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:hover { text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    h1, h2, p { margin: 0; overflow-wrap: break-word; }
+
+    .container { width: min(760px, calc(100vw - 40px)); margin: 0 auto; }
+    .wide { width: min(1120px, calc(100vw - 40px)); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 247, 251, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .spectrum { height: 3px; background: linear-gradient(90deg, var(--cyan), var(--teal), var(--violet)); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: 18px;
+      text-decoration: none;
+    }
+    .brand img { width: 36px; height: 36px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .pill:hover { background: var(--ink); color: #fff; }
+
+    main { padding: 64px 0 80px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 8vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      max-width: 12em;
+    }
+    .updated { margin-top: 16px; color: var(--muted); }
+    .lead { margin-top: 28px; font-size: 19px; }
+
+    article { margin-top: 40px; display: grid; gap: 28px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      min-width: 0;
+    }
+    h2 { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; margin-bottom: 8px; }
+    section p + p { margin-top: 10px; }
+    .links { margin-top: 28px; color: var(--muted); }
+    .links a { font-weight: 600; color: var(--ink); }
+
+    footer { background: var(--ink); color: #d5deea; padding: 36px 0; font-size: 13px; }
+    footer .wide { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #d5deea; }
+
+    @media (max-width: 800px) {
+      .container, .wide {
+        width: auto;
+        margin: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; min-height: 0; }
+      .nav-links { width: 100%; }
+      main { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="spectrum"></div>
+    <div class="container wide nav">
+      <a class="brand" href="index.html">
+        <img src="assets/quanta-logo.svg" alt="">
+        QuantaPrism
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="terms.html" aria-current="page">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html">Refunds</a>
+      </nav>
+      <a class="pill" href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Terms</div>
+    <h1>Simple terms for using QuantaPrism.</h1>
+    <p class="updated">Last updated: 28 November 2026</p>
+    <p class="lead">Quantaprism Network (OPC) Pvt Ltd, Bangalore, Karnataka, India, offers the QuantaPrism website and the products you open in the browser. Using them means you agree to these terms.</p>
+
+    <article>
+      <section>
+        <h2>Your account</h2>
+        <p>Use your own email and keep your password to yourself. You are responsible for what happens on your account. You need to be 18, or have a parent or guardian agree.</p>
+      </section>
+
+      <section>
+        <h2>What you pay</h2>
+        <p>Prices are in Indian rupees and are shown on the product before you pay. Plans do not renew on their own. Razorpay handles the payment. We do not see or store your full card or bank details.</p>
+        <p>If a job fails because of us, the credits for that job come back. Refunds are on the <a href="refund.html">refund page</a>.</p>
+      </section>
+
+      <section>
+        <h2>Fair use</h2>
+        <p>Do not use the products for anything unlawful, to copy a real person’s voice or face without their consent, to attack systems, or to resell access.</p>
+        <p>You need the right to anything you upload. You keep ownership of your files and of what you create. We use them only to run the product for you, and we delete them after 30 days.</p>
+      </section>
+
+      <section>
+        <h2>If something goes wrong</h2>
+        <p>We work to keep the products available, and we may change features. The products are provided as they are. Where the law allows it, our liability is limited to what you paid us in the three months before a claim.</p>
+        <p>These terms follow the laws of India. The courts in Bangalore, Karnataka, have jurisdiction.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Quantaprism Network (OPC) Pvt Ltd<br>Bangalore, Karnataka, India</p>
+        <p><a href="mailto:support@quantaprism.com">support@quantaprism.com</a></p>
+        <p>We reply within 2 working days, Monday to Friday, 10:00–18:00 IST. The full details are on the <a href="contact.html">contact page</a>.</p>
+      </section>
+    </article>
+
+    <p class="links">Privacy is covered separately in the <a href="privacy.html">privacy policy</a>. Payments and cancellations are in the <a href="refund.html">refund policy</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container wide">
+      <div>© 2026 Quantaprism Network (OPC) Pvt Ltd.</div>
+      <div>
+        <a href="terms.html">Terms</a>
+        · <a href="privacy.html">Privacy</a>
+        · <a href="refund.html">Refunds</a>
+        · <a href="contact.html">Contact</a>
       </div>
-    </header>
-
-    <main class="container">
-      <div class="eyebrow">Legal</div>
-      <h1>Terms of Service</h1>
-      <p class="updated">Last updated: 23 October 2026</p>
-
-      <p>These terms govern your use of the QuantaPrism online products CinefyAI, OSifyAI, NetifyAI, ShowifyAI, ScormifyAI, CodifyAI, BookifyAI and KernelifyAI (the "Services"), operated by <mark class="fill">[Legal business name]</mark>
-      ("QuantaPrism", "we", "us"), <mark class="fill">[Registered business address]</mark>. By creating an account or using the Services you agree to these terms.</p>
-
-      <h2>1. Accounts</h2>
-      <ul>
-        <li>You sign up with your own email address and keep your password confidential. You are responsible for activity under your account.</li>
-        <li>You must give accurate information and be at least 18 years old, or use the Services with the consent of a parent or guardian.</li>
-        <li>We may suspend accounts that break these terms, abuse the Services or put other users or our systems at risk.</li>
-      </ul>
-
-      <h2>2. Plans, credits and payments</h2>
-      <ul>
-        <li>The Services use credits. Monthly or yearly plans include credits for their period; top-up credits are bought once and do not expire.
-          In NetifyAI, credits are rupees and each test run is charged its listed price. In ShowifyAI, one credit is one demo beyond your plan's monthly demos. In ScormifyAI, one credit is one course generation beyond your plan's monthly courses; students never pay. In CodifyAI, each action costs a few credits (Generate, Debug and Explore 2–3, Trace, Ask and Run 1) from your plan's monthly allowance or packs. In BookifyAI, the outline is free; writing, editing or rewriting a chapter and importing a SCORM course cost 1 credit, importing a PDF and building a Kindle kit 2 credits, from your plan's monthly allowance or packs. You confirm that you own the rights to any PDF or course you import, and you are responsible for the book you publish and for following the publishing platform's rules, including telling it that the book was made with AI. In KernelifyAI, analysing a report costs 1 credit and a Crash Lab or Debug Lab costs 1 credit per started 15 minutes, from your plan's monthly allowance or packs; the credit is returned when an analysis fails or a lab could not start. Analysing a memory dump (vmcore) costs 1 credit, like an analysis. Only upload logs and memory dumps you are allowed to share: a memory dump contains everything that was in the machine's memory, including passwords and keys, so prefer dumps of test systems and remove anything confidential from logs first.</li>
-        <li>Bonus credits you claim (daily check-ins and other rewards) are free, cannot be bought, refunded or transferred, and expire at the end of the calendar month in which you claim them.</li>
-        <li>Prices are shown in Indian rupees (INR) and exclude applicable taxes unless stated otherwise. Plans do not renew automatically.</li>
-        <li>Payments are processed by Razorpay (UPI, cards, net banking and wallets). We never see or store your full card or bank details.</li>
-        <li>If a job fails because of the Services, its credits are returned to your balance automatically.</li>
-        <li>Refunds are described in our <a href="refund.html">Refund Policy</a>.</li>
-      </ul>
-
-      <div class="notice"><strong>Demo mode.</strong> Until our payment account is activated, the Services take payments in Razorpay
-      test mode: no real money is charged, and credits bought that way are for trying the product. Each product says so on its payment page.</div>
-
-      <h2>3. Acceptable use</h2>
-      <p>You must not use the Services to:</p>
-      <ul>
-        <li>upload, generate or distribute content that is unlawful, infringing, defamatory, obscene, or that violates anyone's privacy or rights;</li>
-        <li>create deceptive media of real people without their consent, including voice or likeness;</li>
-        <li>attack, probe or overload our systems or other networks, including from sandboxes you run;</li>
-        <li>resell or share access to the Services without our written permission.</li>
-      </ul>
-
-      <h2>4. Your content</h2>
-      <p>You keep ownership of the files you upload and the outputs you create. You give us permission to store and process them only to
-      provide the Services to you. Uploads and outputs are deleted automatically after 30 days. You are responsible for having the rights
-      to everything you upload, including portraits and voices.</p>
-
-      <h2>5. Availability and changes</h2>
-      <p>We work to keep the Services available but do not guarantee uninterrupted service. We may change, add or remove features,
-      and we will give notice of material changes to these terms by email or on this page.</p>
-
-      <h2>6. Liability</h2>
-      <p>The Services are provided "as is". To the extent permitted by law, our total liability for any claim relating to the Services is
-      limited to the amount you paid us in the three months before the claim. We are not liable for indirect or consequential losses.</p>
-
-      <h2>7. Governing law</h2>
-      <p>These terms are governed by the laws of India. Courts in <mark class="fill">[City for jurisdiction]</mark>, India have exclusive jurisdiction.</p>
-
-      <h2>8. Contact</h2>
-      <p>Questions about these terms: <a href="mailto:quantaprism.network@gmail.com">quantaprism.network@gmail.com</a>, or see our <a href="contact.html">contact page</a>.</p>
-    </main>
-
-    <footer>
-      <div class="container">
-        <span>© 2026 QuantaPrism Network.</span>
-        <span><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <a href="refund.html">Refunds</a> <a href="contact.html">Contact</a></span>
-      </div>
-    </footer>
-  </body>
+    </div>
+  </footer>
+</body>
 </html>

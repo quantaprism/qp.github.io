@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="QuantaPrism Network is a software networking company focused on Linux, routing, switching, datacenter, embedded systems, automation, AI, and platform enablement."
+    />
+    <title>QuantaPrism | Software Portfolio</title>
+    <style>
+      :root {
+        --bg: #000;
+        --fg: #fff;
+        --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --gap: 160px;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: var(--font);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      img { max-width: 100%; display: block; }
+
+      .container {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: var(--bg);
+        border-bottom: 1px solid var(--fg);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.2) invert(1);
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+
+      .brand-text strong {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-text span {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+      }
+
+      .nav-links a:hover { text-decoration: underline; }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--fg);
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .pill:hover { background: var(--fg); color: var(--bg); }
+
+      /* Type */
+      .eyebrow {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+
+      h1 {
+        font-size: clamp(44px, 5.6vw, 76px);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+        margin: 0 0 32px;
+      }
+
+      h2 {
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+
+      h3 {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+        margin: 0 0 12px;
+      }
+
+      p { margin: 0; }
+
+      /* Layout */
+      section {
+        padding: var(--gap) 0;
+        border-top: 1px solid var(--fg);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        align-items: center;
+        gap: 80px;
+        border-top: 0;
+      }
+
+      .hero p {
+        font-size: 19px;
+        max-width: 600px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 48px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 24px;
+        border: 1px solid var(--fg);
+        font-size: 15px;
+        font-weight: 500;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .button.primary { background: var(--fg); color: var(--bg); }
+      .button.primary:hover { background: var(--bg); color: var(--fg); }
+      .button.secondary:hover { background: var(--fg); color: var(--bg); }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid var(--fg);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        white-space: nowrap;
+      }
+
+      .metric span { font-size: 13px; }
+
+      /* Hero panel / slider */
+      .hero-panel {
+        border: 1px solid var(--fg);
+        padding: 32px;
+      }
+
+      .panel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .panel-dots { display: flex; gap: 6px; }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 1px solid var(--fg);
+      }
+
+      .dot:first-child { background: var(--fg); }
+
+      .slide {
+        display: none;
+        min-height: 300px;
+        padding-top: 24px;
+        border-top: 1px solid var(--fg);
+      }
+
+      .slide.active { display: block; }
+
+      .slide-tag {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .slide h3 {
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        margin: 16px 0 20px;
+      }
+
+      .slide ul { list-style: none; margin: 0; padding: 0; }
+
+      .slide li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--fg);
+        font-size: 15px;
+      }
+
+      .slide li:last-child { border-bottom: 0; }
+
+      .slider-dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 24px;
+      }
+
+      .slider-dots button {
+        width: 10px;
+        height: 10px;
+        padding: 0;
+        border-radius: 50%;
+        border: 1px solid var(--fg);
+        background: var(--bg);
+        cursor: pointer;
+      }
+
+      .slider-dots button.active { background: var(--fg); }
+
+      /* Section head */
+      .section-head {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        gap: 64px;
+        margin-bottom: 96px;
+      }
+
+      .section-head p { font-size: 19px; max-width: 520px; }
+
+      /* Grids & cards */
+      .overview-grid,
+      .portfolio-grid,
+      .stack-grid,
+      .lead-grid {
+        display: grid;
+        gap: 64px;
+      }
+
+      .overview-grid,
+      .stack-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+      .portfolio-grid,
+      .lead-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .card {
+        border-top: 1px solid var(--fg);
+        padding-top: 32px;
+      }
+
+      .card-icon {
+        display: block;
+        font-size: 28px;
+        line-height: 1;
+        margin-bottom: 24px;
+      }
+
+      .card h3 { margin-bottom: 12px; }
+      .card p { font-size: 16px; }
+
+      .product-link {
+        display: inline-block;
+        margin-top: 20px;
+        font-weight: 600;
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .stack-grid .card h3 { margin-bottom: 24px; }
+
+      .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 12px;
+        border: 1px solid var(--fg);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      .quote {
+        margin-top: 120px;
+        max-width: 860px;
+      }
+
+      .quote p {
+        font-size: clamp(24px, 2.6vw, 32px);
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+      }
+
+      /* Contact */
+      .contact-box {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 80px;
+        align-items: end;
+      }
+
+      .contact-box h2 { margin-bottom: 32px; }
+      .contact-box p { font-size: 17px; max-width: 560px; }
+
+      .contact-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--fg);
+        color: var(--bg);
+        padding: 48px 0;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        :root { --gap: 96px; }
+
+        .hero,
+        .section-head,
+        .contact-box,
+        .overview-grid,
+        .portfolio-grid,
+        .stack-grid,
+        .lead-grid { grid-template-columns: 1fr; }
+
+        .hero, .contact-box { gap: 56px; }
+        .overview-grid, .portfolio-grid, .stack-grid, .lead-grid { gap: 48px; }
+        .section-head { gap: 24px; margin-bottom: 56px; }
+        .quote { margin-top: 72px; }
+        .metrics { grid-template-columns: 1fr; gap: 16px; }
+
+        .nav-links { display: none; }
+        .hero p { font-size: 18px; }
+        .hero-panel { padding: 24px; }
+        .pill { padding: 8px 12px; font-size: 11px; }
+      }
+      footer .policy-links { margin-top: 10px; }
+      footer .policy-links a { text-decoration: underline; text-underline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="index.html" class="brand" aria-label="QuantaPrism Network home">
+          <img class="brand-mark" src="assets/quantaprism.png" alt="QuantaPrism Network logo" />
+          <span class="brand-text">
+            <strong>QuantaPrism</strong>
+            <span>Software Portfolio</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#products">Products</a>
+          <a href="#overview">Overview</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#stack">Technology</a>
+          <a href="#pitch">Investor Pitch</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <a class="pill" href="hardware-portfolio.html">Hardware Portfolio</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Software portfolio</div>
+          <h1>Full-stack networking, embedded Linux, and platform software for modern infrastructure.</h1>
+          <p>
+            QuantaPrism Network is a software engineering company focused on intelligent networking, Linux-based system development,
+            datacenter switching, edge platform enablement, automation, and AI-assisted operations. We help customers build reliable,
+            scalable, production-ready systems with low operational risk and faster commercialization.
+          </p>
+
+          <div class="metrics">
+            <div class="metric">
+              <strong>50+</strong>
+              <span>Protocols and operating model domains</span>
+            </div>
+            <div class="metric">
+              <strong>Multi-arch</strong>
+              <span>32-bit and 64-bit ARM/x86 compatibility</span>
+            </div>
+            <div class="metric">
+              <strong>End-to-end</strong>
+              <span>Kernel, drivers, user space, telemetry, control plane</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="panel-header">
+            <span>Portfolio snapshot</span>
+            <div class="panel-dots" aria-label="Achievement indicator">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <div class="slide active">
+            <div class="slide-tag">Platform engineering</div>
+            <h3>System-level networking software</h3>
+            <ul>
+              <li>Linux kernel, drivers, user space, bootloaders, and board bring-up.</li>
+              <li>Switching, routing, datacenter fabric, and service-aware policy logic.</li>
+              <li>Production-grade NOS, SONiC, FRR, VPP, DPDK, and proprietary integration.</li>
+            </ul>
+          </div>
+
+          <div class="slide">
+            <div class="slide-tag">Automation & operations</div>
+            <h3>Programmable, observable, resilient</h3>
+            <ul>
+              <li>Netconf, Yang, gNMI, OpenConfig, and telemetry-driven management.</li>
+              <li>Python test frameworks, automation, CI/CD, and validation pipelines.</li>
+              <li>AI-assisted workflows for diagnostics, troubleshooting, and operational insight.</li>
+            </ul>
+          </div>
+
+          <div class="slide">
+            <div class="slide-tag">Embedded & hardware</div>
+            <h3>Platform readiness from silicon to service</h3>
+            <ul>
+              <li>ARM, BIOS, U-Boot, Grub, ONIE, FPGA/CPLD, and flash driver support.</li>
+              <li>USB, UART, I2C, SMBus, serial, and device-driver integration.</li>
+              <li>Virtualized networking, KVM, QEMU, libvirt, and containerized deployments.</li>
+            </ul>
+          </div>
+
+          <div class="slider-dots" aria-label="Control slides">
+            <button class="active" data-index="0" aria-label="Show slide 1"></button>
+            <button data-index="1" aria-label="Show slide 2"></button>
+            <button data-index="2" aria-label="Show slide 3"></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Software products</div>
+            <h2>Try our products online.</h2>
+          </div>
+          <p>
+            Sign in to each product with your own account, right here on quantaprism.com.
+            <a class="product-link" href="products.html">All products →</a>
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-icon">▶</div>
+            <h3>CinefyAI</h3>
+            <p>Private AI video studio with six separate studios: songs, stories, animation and avatars, explainers, voice and dubbing, and editing. One sign-in and one credit wallet for all of them.</p>
+            <a class="product-link" href="products.html#cinefy-studios">See the CinefyAI studios →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">▣</div>
+            <h3>OSifyAI (ONIE Bare-Metal Build Lab)</h3>
+            <p>Build network operating system images as ONIE installers from the web, a REST API or a CLI, then boot-test them in a QEMU virtual switch.</p>
+            <a class="product-link" href="product.html?id=aibuildos">Open OSifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">◈</div>
+            <h3>NetifyAI (VPP-FRR RFC Sandbox Lab)</h3>
+            <p>Design network topologies, deploy them as FRR / VPP sandboxes, and test them against RFC sections with generated configuration and reports.</p>
+            <a class="product-link" href="product.html?id=ixflextopology">Open NetifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">◉</div>
+            <h3>ShowifyAI</h3>
+            <p>Give it your website: it explores the features and makes a narrated demo video with subtitles, a tutorial and a PDF guide, plus a live chat bot for your visitors.</p>
+            <a class="product-link" href="product.html?id=demobot-ai">Open ShowifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">✎</div>
+            <h3>ScormifyAI</h3>
+            <p>Your own AI academy: type a topic and get a complete course with lessons, quizzes, flashcards and narration, then invite students and track their progress and certificates.</p>
+            <a class="product-link" href="product.html?id=demobot-acadtutorial">Open ScormifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">⌘</div>
+            <h3>CodifyAI</h3>
+            <p>Describe a task and get working, tested code in Python, Go, JavaScript/TypeScript, Java or C/C++; find and fix bugs, trace how a codebase flows and see its architecture as diagrams.</p>
+            <a class="product-link" href="product.html?id=codifyai">Open CodifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">❦</div>
+            <h3>BookifyAI</h3>
+            <p>Turn a topic, a PDF or a SCORM course into a book, and get a ready-to-upload Kindle kit: the EPUB eBook, the print interior and cover PDFs, and the listing details for Amazon KDP.</p>
+            <a class="product-link" href="product.html?id=bookifyai">Open BookifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">⚙</div>
+            <h3>KernelifyAI (Kernel Debug &amp; VPP-FRR Packet Trace Lab)</h3>
+            <p>Trace packets through the Linux kernel and relate them to FRR (OSPF, BGP, BFD) and VPP: see every kernel function a packet passes, the daemon that receives it and why it is dropped. Debug live kernels with gdb, kgdb, ftrace and bpftrace, analyse oopses, dmesg and vmcore memory dumps to the faulting source line.</p>
+            <a class="product-link" href="product.html?id=kernelifyai">Open KernelifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">₹</div>
+            <h3>InvestifyAI</h3>
+            <p>Learn how saving and investing work, in plain words and pictures: calculators for SIPs, step-up SIPs, lump sums and compounding on your own numbers, and guides to demat accounts, index funds, costs, tax on shares and the warning signs of scams. Comparisons with live bank, fund and gold data are coming soon, once the data owners agree. For learning only, not investment advice.</p>
+            <a class="product-link" href="product.html?id=investifyai">Open InvestifyAI →</a>
+          </article>
+          <article class="card">
+            <div class="card-icon">✚</div>
+            <h3>FlexifyAI</h3>
+            <p>A stretching and posture coach in your browser: your camera's 33 body points in 3D check each stretch as you hold it and give simple form hints, with step-by-step lessons on the spine. The video never leaves your device. A learning aid, not medical advice.</p>
+            <a class="product-link" href="product.html?id=flexifyai">Open FlexifyAI →</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="overview">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Why QuantaPrism</div>
+            <h2>Built for customers who need software, hardware, and operations to align.</h2>
+          </div>
+          <p>
+            We serve networking vendors, OEMs, datacenter operators, edge systems providers, and AI infrastructure teams that require deeper
+            system understanding from silicon to service.
+          </p>
+        </div>
+
+        <div class="overview-grid">
+          <article class="card">
+            <div class="card-icon">↔</div>
+            <h3>Full-stack ownership</h3>
+            <p>From board bring-up and firmware bring-up to routing policy, telemetry, automation, and production operations.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◎</div>
+            <h3>Protocol depth</h3>
+            <p>Experience across MPLS, Segment Routing, VXLAN, EVPN, BGP, OSPF, IPv4/IPv6, QoS, and managed switching functions.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">✦</div>
+            <h3>Open ecosystem fit</h3>
+            <p>Strong performance across SONiC, FRR, VPP, OpenWrt, DENTOS, ONIE, SAI, vendor SDKs, and containerized network stacks.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Portfolio focus</div>
+            <h2>Capability areas that translate into customer traction.</h2>
+          </div>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="card">
+            <div class="card-icon">▣</div>
+            <h3>Routing and switching</h3>
+            <p>Routing control-plane design, switching logic, QoS policy, fabric behavior, MPLS and segment routing, and enterprise datacenter design.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">▤</div>
+            <h3>Linux and kernel engineering</h3>
+            <p>Kernel porting, driver design, subsystem optimization, UIO, netlink, wireless and wired networking drivers, Linux TC, and ebtables.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◈</div>
+            <h3>Embedded systems and bring-up</h3>
+            <p>ARM architectures, QEMU, VirtualBox, libvirt, BIOS and bootloader bring-up, FPGA/CPLD integration, and flash-based systems.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">◌</div>
+            <h3>Automation and AI operations</h3>
+            <p>Python frameworks, network automation, test infrastructure, telemetry, AI agents, and model-assisted operational workflows.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Technology stack</div>
+            <h2>Core engineering domains across software, systems, and automation.</h2>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <article class="card">
+            <h3>Core languages and systems</h3>
+            <div class="chip-wrap">
+              <span class="chip">C/C++</span>
+              <span class="chip">Go</span>
+              <span class="chip">Python</span>
+              <span class="chip">Linux Kernel</span>
+              <span class="chip">Socket Programming</span>
+              <span class="chip">Automation Framework</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Networking protocols</h3>
+            <div class="chip-wrap">
+              <span class="chip">BGP</span>
+              <span class="chip">OSPF</span>
+              <span class="chip">MPLS</span>
+              <span class="chip">Segment Routing</span>
+              <span class="chip">VxLAN</span>
+              <span class="chip">IPv4/IPv6</span>
+              <span class="chip">QoS</span>
+              <span class="chip">SNMP</span>
+              <span class="chip">Netlink</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>NOS and platform software</h3>
+            <div class="chip-wrap">
+              <span class="chip">FRR</span>
+              <span class="chip">VPP</span>
+              <span class="chip">SONIC</span>
+              <span class="chip">Proprietary NOS</span>
+              <span class="chip">SAI</span>
+              <span class="chip">Vendor SDK</span>
+              <span class="chip">DENTOS</span>
+              <span class="chip">ONIE</span>
+              <span class="chip">OpenWRT</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Embedded and driver engineering</h3>
+            <div class="chip-wrap">
+              <span class="chip">Device Drivers</span>
+              <span class="chip">Networking Driver</span>
+              <span class="chip">Flash Driver</span>
+              <span class="chip">USB Driver</span>
+              <span class="chip">UART Driver</span>
+              <span class="chip">I2C</span>
+              <span class="chip">SMBus</span>
+              <span class="chip">ARM 32/64</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Cloud and orchestration</h3>
+            <div class="chip-wrap">
+              <span class="chip">Docker</span>
+              <span class="chip">Kubernetes</span>
+              <span class="chip">AWS</span>
+              <span class="chip">VPN</span>
+              <span class="chip">Strongswan</span>
+              <span class="chip">iptables</span>
+              <span class="chip">Linux TC</span>
+              <span class="chip">Firewall</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Model-driven operations</h3>
+            <div class="chip-wrap">
+              <span class="chip">YANG</span>
+              <span class="chip">Netconf</span>
+              <span class="chip">OpenConfig</span>
+              <span class="chip">gNMI</span>
+              <span class="chip">gRPC</span>
+              <span class="chip">SNMP</span>
+              <span class="chip">Telemetry</span>
+              <span class="chip">RAG / AI</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Generative AI and media</h3>
+            <div class="chip-wrap">
+              <span class="chip">AI Songs</span>
+              <span class="chip">Text to Video</span>
+              <span class="chip">AI Story Planning</span>
+              <span class="chip">Animation</span>
+              <span class="chip">Explainer Videos</span>
+              <span class="chip">Speech to Text</span>
+              <span class="chip">AI Voices</span>
+              <span class="chip">Machine Translation</span>
+              <span class="chip">Talking Avatars</span>
+              <span class="chip">Video Dubbing</span>
+              <span class="chip">Private AI</span>
+              <span class="chip">Indian Languages</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>AI agents and automation</h3>
+            <div class="chip-wrap">
+              <span class="chip">Self-hosted AI</span>
+              <span class="chip">AI Agents</span>
+              <span class="chip">Browser Automation</span>
+              <span class="chip">AI Narration</span>
+              <span class="chip">Subtitles (SRT/VTT)</span>
+              <span class="chip">Chat Bots</span>
+              <span class="chip">AI Debug Agent</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>Build and test platforms</h3>
+            <div class="chip-wrap">
+              <span class="chip">Bazel</span>
+              <span class="chip">ONIE Installers</span>
+              <span class="chip">QEMU</span>
+              <span class="chip">FreeRTOS</span>
+              <span class="chip">MicroK8s</span>
+              <span class="chip">Multus</span>
+              <span class="chip">TRex</span>
+              <span class="chip">RFC Conformance</span>
+              <span class="chip">REST API</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pitch">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Investor pitch</div>
+            <h2>Scalable software capability from product definition to market deployment.</h2>
+          </div>
+        </div>
+
+        <div class="lead-grid">
+          <article class="card">
+            <h3>Business case</h3>
+            <p>QuantaPrism helps customers shorten the time from architecture to production by combining platform engineering, networking expertise,
+              and automation into a single roadmap-driven delivery model. This reduces development risk and supports faster integration with open networking stacks.</p>
+          </article>
+          <article class="card">
+            <h3>Target markets</h3>
+            <p>Datacenter switching, enterprise networking, edge platforms, AI infrastructure, carrier-grade deployments, and embedded networking products.</p>
+          </article>
+        </div>
+
+        <div class="quote">
+          <p>“QuantaPrism brings together the operating system, protocol logic, hardware enablement, and automation layers that modern network products require — all in one engineering partner.”</p>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="contact-box">
+          <div>
+            <div class="eyebrow">QuantaPrism Network</div>
+            <h2>Build resilient systems for the next generation of networking.</h2>
+            <p>
+              For customer engagements, partnerships, product enablement, or investment discussions, we are ready to collaborate on the software,
+              platform, and automation layers that power infrastructure innovation.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:quantaprism.network@gmail.com">quantaprism.network@gmail.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2026 QuantaPrism Network. Software networking, embedded systems, automation, and transformation.<nav class="policy-links" aria-label="Policies"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></nav></div>
+    </footer>
+
+    <script>
+      const slides = document.querySelectorAll('.slide');
+      const dots = document.querySelectorAll('.slider-dots button');
+      let activeIndex = 0;
+
+      function showSlide(index) {
+        activeIndex = index;
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active', idx === index);
+        });
+        dots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx === index);
+        });
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => showSlide(Number(dot.dataset.index)));
+      });
+
+      setInterval(() => {
+        const nextIndex = (activeIndex + 1) % slides.length;
+        showSlide(nextIndex);
+      }, 5000);
+    </script>
+    <script src="products.js"></script>
+    <script>window.qpMarkComingSoon();</script>
+  </body>
+</html>

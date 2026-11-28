@@ -1,100 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="How QuantaPrism collects, uses and protects personal data." />
-    <title>QuantaPrism | Privacy Policy</title>
-    <link rel="stylesheet" href="assets/policy.css" />
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <a href="index.html" class="brand" aria-label="QuantaPrism home">
-          <img src="assets/quantaprism.png" alt="" />
-          <span>QuantaPrism</span>
-        </a>
-        <nav class="nav-links" aria-label="Policies">
-          <a href="products.html">Products</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html" aria-current="page">Privacy</a>
-          <a href="refund.html">Refunds</a>
-          <a href="contact.html">Contact</a>
-        </nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantaPrism | Privacy</title>
+  <meta name="description" content="How Quantaprism Network (OPC) Pvt Ltd handles personal data for QuantaPrism.">
+  <meta name="theme-color" content="#07111F">
+  <link rel="icon" href="assets/quanta-logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #07111f;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --muted: #4c5d73;
+      --line: rgba(7, 17, 31, 0.12);
+      --cyan: #7dd3fc;
+      --teal: #5eead4;
+      --violet: #a78bfa;
+      --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:hover { text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    h1, h2, p { margin: 0; overflow-wrap: break-word; }
+
+    .container { width: min(760px, calc(100vw - 40px)); margin: 0 auto; }
+    .wide { width: min(1120px, calc(100vw - 40px)); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 247, 251, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .spectrum { height: 3px; background: linear-gradient(90deg, var(--cyan), var(--teal), var(--violet)); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: 18px;
+      text-decoration: none;
+    }
+    .brand img { width: 36px; height: 36px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .pill:hover { background: var(--ink); color: #fff; }
+
+    main { padding: 64px 0 80px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 8vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      max-width: 12em;
+    }
+    .updated { margin-top: 16px; color: var(--muted); }
+    .lead { margin-top: 28px; font-size: 19px; }
+
+    article { margin-top: 40px; display: grid; gap: 28px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      min-width: 0;
+    }
+    h2 { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; margin-bottom: 8px; }
+    section p + p { margin-top: 10px; }
+    .links { margin-top: 28px; color: var(--muted); }
+    .links a { font-weight: 600; color: var(--ink); }
+
+    footer { background: var(--ink); color: #d5deea; padding: 36px 0; font-size: 13px; }
+    footer .wide { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #d5deea; }
+
+    @media (max-width: 800px) {
+      .container, .wide {
+        width: auto;
+        margin: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; min-height: 0; }
+      .nav-links { width: 100%; }
+      main { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="spectrum"></div>
+    <div class="container wide nav">
+      <a class="brand" href="index.html">
+        <img src="assets/quanta-logo.svg" alt="">
+        QuantaPrism
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="refund.html">Refunds</a>
+      </nav>
+      <a class="pill" href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Privacy</div>
+    <h1>What we keep, and why.</h1>
+    <p class="updated">Last updated: 28 November 2026</p>
+    <p class="lead">Quantaprism Network (OPC) Pvt Ltd, Bangalore, Karnataka, India, runs QuantaPrism. This page says what personal data we collect and the choices you have.</p>
+
+    <article>
+      <section>
+        <h2>What we collect</h2>
+        <p>Your email, a password hash, and your plan and credit balance. We never store the password itself.</p>
+        <p>Files you upload and the results the products make. For a payment, the order id, amount, and date. Razorpay collects the card, UPI, or bank details. We do not.</p>
+        <p>Sign-in time, IP address, and browser, so we can limit abuse. Messages you email us.</p>
+      </section>
+
+      <section>
+        <h2>How we use it</h2>
+        <p>To run the product, keep your account, take payment, and send service email such as a receipt or a password reset.</p>
+        <p>We do not sell your data or show ads. There is one sign-in cookie, and no tracking cookies. The AI runs on our own servers. Your content is not sent to outside AI services and is not used to train models.</p>
+      </section>
+
+      <section>
+        <h2>Who else sees it</h2>
+        <p>Razorpay, to take the payment. Brevo, to send service email. A public authority, when the law requires it. Data stays on servers we operate in India.</p>
+      </section>
+
+      <section>
+        <h2>How long we keep it</h2>
+        <p>Files for a job are deleted within an hour after the job finishes. Work you choose to save stays until you delete it or close your account.</p>
+        <p>Account details stay while the account is open. Payment records stay as long as tax law requires. Sign-in records are kept for about a year, for security.</p>
+      </section>
+
+      <section>
+        <h2>Your choices</h2>
+        <p>You can ask to see, correct, or delete your data, or to close your account. Write to <a href="mailto:support@quantaprism.com">support@quantaprism.com</a>. We reply within 30 days.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Quantaprism Network (OPC) Pvt Ltd<br>Bangalore, Karnataka, India</p>
+        <p><a href="mailto:support@quantaprism.com">support@quantaprism.com</a></p>
+        <p>Monday to Friday, 10:00–18:00 IST. The full details are on the <a href="contact.html">contact page</a>.</p>
+      </section>
+    </article>
+
+    <p class="links">How you use the products is in the <a href="terms.html">terms</a>. Payments and cancellations are in the <a href="refund.html">refund policy</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container wide">
+      <div>© 2026 Quantaprism Network (OPC) Pvt Ltd.</div>
+      <div>
+        <a href="terms.html">Terms</a>
+        · <a href="privacy.html">Privacy</a>
+        · <a href="refund.html">Refunds</a>
+        · <a href="contact.html">Contact</a>
       </div>
-    </header>
+    </div>
+  </footer>
+</body>
+</html>
+antonyr@KFK2DR4QP0 qp.github.io % cat pr
+cat: pr: No such file or directory
+antonyr@KFK2DR4QP0 qp.github.io % cat privacy.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantaPrism | Privacy</title>
+  <meta name="description" content="How Quantaprism Network (OPC) Pvt Ltd handles personal data for QuantaPrism.">
+  <meta name="theme-color" content="#07111F">
+  <link rel="icon" href="assets/quanta-logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #07111f;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --muted: #4c5d73;
+      --line: rgba(7, 17, 31, 0.12);
+      --cyan: #7dd3fc;
+      --teal: #5eead4;
+      --violet: #a78bfa;
+      --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
 
-    <main class="container">
-      <div class="eyebrow">Legal</div>
-      <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 23 October 2026</p>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:hover { text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    h1, h2, p { margin: 0; overflow-wrap: break-word; }
 
-      <p>This policy explains what personal data <mark class="fill">[Legal business name]</mark> ("QuantaPrism", "we") collects when you use CinefyAI, OSifyAI, NetifyAI, ShowifyAI, ScormifyAI, CodifyAI, BookifyAI and KernelifyAI and this website,
-      why, and the choices you have. It is written for India's Digital Personal Data Protection Act, 2023 and the IT Rules, 2011.</p>
+    .container { width: min(760px, calc(100vw - 40px)); margin: 0 auto; }
+    .wide { width: min(1120px, calc(100vw - 40px)); }
 
-      <h2>What we collect</h2>
-      <table>
-        <tr><th>Account</th><td>Your email address, a password hash (never the password itself), plan and credit balance.</td></tr>
-        <tr><th>Sign-in and security</th><td>IP address, browser type and time of sign-ins, used for rate limiting, fraud prevention and sign-in alerts.</td></tr>
-        <tr><th>Your content</th><td>Files you upload and outputs the Services create, such as videos, audio, transcripts, OS images and test reports.</td></tr>
-        <tr><th>ShowifyAI</th><td>Website addresses or site files you give it and the pages it visits to make your demo; for live bots, the messages your visitors send and the contact details they choose to leave.</td></tr>
-        <tr><th>ScormifyAI</th><td>The topics and source files you give it, the courses it creates and your edits; for students, their name, e-mail, lesson progress, quiz answers and scores, and certificates.</td></tr>
-        <tr><th>CodifyAI</th><td>The task descriptions, code, project files and repository links you give it, and the code, fixes, diagrams and reports it creates.</td></tr>
-        <tr><th>BookifyAI</th><td>The book topics, PDFs and SCORM courses you give it, and the book text, covers and files it creates.</td></tr>
-        <tr><th>KernelifyAI</th><td>The kernel logs, crash reports and memory dumps (vmcore, with the kernel's vmlinux) you paste or upload, the reports it creates, and in a lab what you type into the lab VM, its debuggers and its packet traces.</td></tr>
-        <tr><th>Payments</th><td>Order and payment IDs, amounts, status and dates. Card, UPI and bank details are collected by Razorpay, not by us.</td></tr>
-        <tr><th>Support</th><td>Messages you send us by email.</td></tr>
-      </table>
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(244, 247, 251, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .spectrum { height: 3px; background: linear-gradient(90deg, var(--cyan), var(--teal), var(--violet)); }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 72px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: 18px;
+      text-decoration: none;
+    }
+    .brand img { width: 36px; height: 36px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--ink);
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .pill:hover { background: var(--ink); color: #fff; }
 
-      <h2>How we use it</h2>
-      <ul>
-        <li>To provide the Services: run your jobs, store your outputs and keep your account and credits.</li>
-        <li>To take payments and keep records required by tax and accounting law.</li>
-        <li>To send service emails: account verification, password resets, receipts and plan reminders.</li>
-        <li>To keep the Services secure and prevent abuse.</li>
-      </ul>
-      <p>We do not sell your data, show advertising, or use tracking or analytics cookies. The Services set one essential sign-in cookie.</p>
+    main { padding: 64px 0 80px; }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(32px, 8vw, 56px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      max-width: 12em;
+    }
+    .updated { margin-top: 16px; color: var(--muted); }
+    .lead { margin-top: 28px; font-size: 19px; }
 
-      <h2>AI processing</h2>
-      <p>The AI models behind the Services (speech, translation, transcription, avatars, demo scripts and chat bots) run on servers we operate. Your content is not sent
-      to third-party AI services and is not used to train models.</p>
+    article { margin-top: 40px; display: grid; gap: 28px; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 26px;
+      min-width: 0;
+    }
+    h2 { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; margin-bottom: 8px; }
+    section p + p { margin-top: 10px; }
+    .links { margin-top: 28px; color: var(--muted); }
+    .links a { font-weight: 600; color: var(--ink); }
 
-      <h2>Who we share it with</h2>
-      <ul>
-        <li><strong>Razorpay</strong>, our payment gateway, to process payments.</li>
-        <li><strong>Brevo</strong>, our email provider, to deliver service emails.</li>
-        <li>Authorities, when the law requires it.</li>
-      </ul>
+    footer { background: var(--ink); color: #d5deea; padding: 36px 0; font-size: 13px; }
+    footer .wide { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #d5deea; }
 
-      <h2>Where and how long we keep it</h2>
-      <ul>
-        <li>Data is stored on servers we operate in India.</li>
-        <li>Uploads and outputs are deleted automatically 1 hour after the job that uses them finishes. A short activity log without file contents is kept 30 days so you can see what you did, and sign-in records (time, IP address, browser) are kept 1 year for security.</li>
-        <li>In ShowifyAI, a chat bot whose live bot is switched on is kept, with its visitor conversations, until you switch it off or delete it. In NetifyAI, a lab nobody uses for 3 hours is removed (you get a warning e-mail after 2 hours).</li>
-        <li>In ScormifyAI, courses, enrolments, progress and certificates are kept until the academy deletes them or closes its account; uploaded source files are deleted 1 hour after the course is ready.</li>
-        <li>In CodifyAI, your code, projects, results and history are deleted 1 hour after the job finishes (a project, 1 hour after it was last used); your code runs only in isolated sandboxes with no internet access. If you connect Jira or save a Git access token, it is stored encrypted until you disconnect it or close your account, and code is sent to your Jira or Git host only when you choose to create, comment or push.</li>
-        <li>In BookifyAI, your books (text, covers and Kindle kits) are kept until you delete them, and at most 90 days after you last changed them, because a book is written and edited over days; the PDFs and SCORM courses you upload are deleted as soon as the import finishes, and at the latest 1 hour after upload.</li>
-        <li>In KernelifyAI, the log you paste or upload is deleted when its analysis ends, at the latest after 1 hour; a result you do not save is deleted 1 hour after it was made, and a saved report 30 days after you saved it. A memory dump (vmcore) and vmlinux you upload are deleted as soon as the analysis has read them, at the latest after 1 hour; the crashed machine's host name is left out of the report. A lab VM, its console, debugger output, packet traces and memory dumps are deleted when the lab session ends. Labs run in isolated virtual machines with no network access; KernelifyAI never connects to your own machines.</li>
-        <li>The AI in the Services runs on our own servers: your content is never sent to outside AI services or used to train AI models.</li>
-        <li>Account data is kept while your account is open. Payment records are kept for as long as tax law requires, typically 8 years.</li>
-      </ul>
+    @media (max-width: 800px) {
+      .container, .wide {
+        width: auto;
+        margin: 0;
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .nav { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; min-height: 0; }
+      .nav-links { width: 100%; }
+      main { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="spectrum"></div>
+    <div class="container wide nav">
+      <a class="brand" href="index.html">
+        <img src="assets/quanta-logo.svg" alt="">
+        QuantaPrism
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="refund.html">Refunds</a>
+      </nav>
+      <a class="pill" href="contact.html">Contact</a>
+    </div>
+  </header>
 
-      <h2>Your rights</h2>
-      <p>You can ask to access, correct or delete your personal data, withdraw consent, or close your account by writing to <a href="mailto:quantaprism.network@gmail.com">quantaprism.network@gmail.com</a>.
-      We reply within 30 days.</p>
+  <main class="container">
+    <div class="eyebrow">Privacy</div>
+    <h1>What we keep, and why.</h1>
+    <p class="updated">Last updated: 28 November 2026</p>
+    <p class="lead">Quantaprism Network (OPC) Pvt Ltd, Bangalore, Karnataka, India, runs QuantaPrism. This page says what personal data we collect and the choices you have.</p>
 
-      <h2>Grievance officer</h2>
-      <p><mark class="fill">[Grievance officer name]</mark>, <mark class="fill">[Legal business name]</mark>, <mark class="fill">[Registered business address]</mark>. Email: <a href="mailto:quantaprism.network@gmail.com">quantaprism.network@gmail.com</a>.</p>
+    <article>
+      <section>
+        <h2>What we collect</h2>
+        <p>Your email, a password hash, and your plan and credit balance. We never store the password itself.</p>
+        <p>Files you upload and the results the products make. For a payment, the order id, amount, and date. Razorpay collects the card, UPI, or bank details. We do not.</p>
+        <p>Sign-in time, IP address, and browser, so we can limit abuse. Messages you email us.</p>
+      </section>
 
-      <h2>Changes</h2>
-      <p>We will post changes to this policy on this page and email you about material changes.</p>
-    </main>
+      <section>
+        <h2>How we use it</h2>
+        <p>To run the product, keep your account, take payment, and send service email such as a receipt or a password reset.</p>
+        <p>We do not sell your data or show ads. There is one sign-in cookie, and no tracking cookies. The AI runs on our own servers. Your content is not sent to outside AI services and is not used to train models.</p>
+      </section>
 
-    <footer>
-      <div class="container">
-        <span>© 2026 QuantaPrism Network.</span>
-        <span><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <a href="refund.html">Refunds</a> <a href="contact.html">Contact</a></span>
+      <section>
+        <h2>Who else sees it</h2>
+        <p>Razorpay, to take the payment. Brevo, to send service email. A public authority, when the law requires it. Data stays on servers we operate in India.</p>
+      </section>
+
+      <section>
+        <h2>How long we keep it</h2>
+        <p>Files for a job are deleted within an hour after the job finishes. Work you choose to save stays until you delete it or close your account.</p>
+        <p>Account details stay while the account is open. Payment records stay as long as tax law requires. Sign-in records are kept for about a year, for security.</p>
+      </section>
+
+      <section>
+        <h2>Your choices</h2>
+        <p>You can ask to see, correct, or delete your data, or to close your account. Write to <a href="mailto:support@quantaprism.com">support@quantaprism.com</a>. We reply within 30 days.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Quantaprism Network (OPC) Pvt Ltd<br>Bangalore, Karnataka, India</p>
+        <p><a href="mailto:support@quantaprism.com">support@quantaprism.com</a></p>
+        <p>Monday to Friday, 10:00–18:00 IST. The full details are on the <a href="contact.html">contact page</a>.</p>
+      </section>
+    </article>
+
+    <p class="links">How you use the products is in the <a href="terms.html">terms</a>. Payments and cancellations are in the <a href="refund.html">refund policy</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container wide">
+      <div>© 2026 Quantaprism Network (OPC) Pvt Ltd.</div>
+      <div>
+        <a href="terms.html">Terms</a>
+        · <a href="privacy.html">Privacy</a>
+        · <a href="refund.html">Refunds</a>
+        · <a href="contact.html">Contact</a>
       </div>
-    </footer>
-  </body>
+    </div>
+  </footer>
+</body>
 </html>
