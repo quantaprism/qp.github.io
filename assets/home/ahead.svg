@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" fill="none">
+  <title>Light moving forward through a prism</title>
+  <defs>
+    <radialGradient id="night" cx="30%" cy="50%" r="70%">
+      <stop offset="0" stop-color="#14324e"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </radialGradient>
+    <linearGradient id="ray1" x1="430" y1="240" x2="1080" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#7DD3FC" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ray2" x1="430" y1="240" x2="1100" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#5EEAD4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ray3" x1="430" y1="250" x2="1080" y2="380" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#night)"/>
+  <g opacity="0.25" stroke="#E6EEF9">
+    <path d="M0 80h1200M0 160h1200M0 240h1200M0 320h1200M0 400h1200"/>
+  </g>
+  <path d="M70 240h150" stroke="#E6EEF9" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <path d="M220 150 L250 168 L430 240 L250 312 L220 330 Z" fill="#10283c" stroke="#E6EEF9" stroke-opacity="0.75" stroke-width="2"/>
+  <path d="M250 168 L250 312" stroke="#7DD3FC" stroke-opacity="0.7" stroke-width="2"/>
+  <path d="M250 200 L390 240 L250 280" fill="none" stroke="#5EEAD4" stroke-opacity="0.8" stroke-width="2"/>
+  <path d="M430 240 L1040 110" stroke="url(#ray1)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M430 240 L1080 240" stroke="url(#ray2)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M430 246 L1040 370" stroke="url(#ray3)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="980" cy="128" r="9" fill="#7DD3FC"/>
+  <circle cx="1040" cy="240" r="9" fill="#5EEAD4"/>
+  <circle cx="980" cy="352" r="9" fill="#A78BFA"/>
+</svg>

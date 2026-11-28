@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" fill="none">
+  <title>Layered network stack</title>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="42%" r="58%">
+      <stop offset="0" stop-color="#14304c"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="140" y1="560" x2="140" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DD3FC"/>
+      <stop offset="0.5" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="fiber" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#7DD3FC"/>
+      <stop offset="0.5" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" fill="url(#glow)"/>
+  <g opacity="0.35" stroke="#E6EEF9" stroke-width="1">
+    <path d="M80 80h800M80 160h800M80 240h800M80 320h800M80 400h800M80 480h800M80 560h800"/>
+    <path d="M160 40v560M320 40v560M480 40v560M640 40v560M800 40v560"/>
+  </g>
+  <line x1="118" y1="110" x2="118" y2="540" stroke="url(#beam)" stroke-width="3" stroke-linecap="round"/>
+  <g>
+    <rect x="160" y="468" width="680" height="112" rx="20" fill="#0c1b2e" stroke="#7DD3FC" stroke-opacity="0.55"/>
+    <rect x="196" y="508" width="608" height="18" rx="9" fill="url(#fiber)"/>
+    <circle cx="250" cy="517" r="7" fill="#07111F"/>
+    <circle cx="430" cy="517" r="7" fill="#07111F"/>
+    <circle cx="700" cy="517" r="7" fill="#07111F"/>
+  </g>
+  <g>
+    <rect x="160" y="328" width="680" height="112" rx="20" fill="#0c1b2e" stroke="#7DD3FC" stroke-opacity="0.4"/>
+    <g stroke="#7DD3FC" stroke-width="3" stroke-linecap="round" opacity="0.9">
+      <path d="M214 360v48M270 360v48M326 360v48M382 360v48M438 360v48M494 360v48M550 360v48M606 360v48M662 360v48M718 360v48M774 360v48"/>
+    </g>
+  </g>
+  <g>
+    <rect x="160" y="188" width="680" height="112" rx="20" fill="#0c1b2e" stroke="#5EEAD4" stroke-opacity="0.55"/>
+    <path d="M210 244C300 200 360 292 470 244C580 196 640 292 790 236" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="210" cy="244" r="7" fill="#5EEAD4"/>
+    <circle cx="470" cy="244" r="7" fill="#E6EEF9"/>
+    <circle cx="790" cy="236" r="7" fill="#5EEAD4"/>
+  </g>
+  <g>
+    <rect x="160" y="48" width="680" height="112" rx="20" fill="#0c1b2e" stroke="#A78BFA" stroke-opacity="0.6"/>
+    <rect x="206" y="74" width="78" height="60" rx="12" fill="#7DD3FC" fill-opacity="0.85"/>
+    <rect x="304" y="74" width="78" height="60" rx="12" fill="#5EEAD4" fill-opacity="0.75"/>
+    <rect x="402" y="74" width="78" height="60" rx="12" fill="#A78BFA" fill-opacity="0.85"/>
+    <rect x="500" y="74" width="78" height="60" rx="12" fill="#E6EEF9" fill-opacity="0.8"/>
+    <rect x="598" y="74" width="78" height="60" rx="12" fill="#7DD3FC" fill-opacity="0.55"/>
+    <rect x="696" y="74" width="78" height="60" rx="12" fill="#A78BFA" fill-opacity="0.55"/>
+  </g>
+  <circle cx="118" cy="524" r="7" fill="#7DD3FC"/>
+  <circle cx="118" cy="384" r="7" fill="#7DD3FC"/>
+  <circle cx="118" cy="244" r="7" fill="#5EEAD4"/>
+  <circle cx="118" cy="104" r="7" fill="#A78BFA"/>
+</svg>
