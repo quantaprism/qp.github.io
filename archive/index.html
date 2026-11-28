@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="QuantaPrism delivers software networking expertise across Layer 1 to Layer 4, customer operating systems, network OS, routing stack, SONiC, FRR, Linux Kernel, and OpenConfig-driven telemetry and configuration, plus hardware design: board design, IoT devices, SoC platforms, and AI-assisted PCB design. Our products: CinefyAI (AI media in Indian languages), OSifyAI (network OS image builds), NetifyAI (RFC testing of network topologies), and ShowifyAI (automatic product demo videos and chat bots)."
+    />
+    <title>QuantaPrism | Software Networking &amp; AI Products</title>
+    <style>
+      :root {
+        --black: #000;
+        --white: #fff;
+        --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        --gap: 160px;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        background: var(--white);
+        color: var(--black);
+        font-family: var(--font);
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      .container {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--white);
+        border-bottom: 1px solid var(--black);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 72px;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        object-fit: cover;
+        filter: grayscale(1) contrast(1.2);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14px;
+      }
+
+      .nav-links a:hover { text-decoration: underline; }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--black);
+        padding: 8px 16px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .pill,
+      .stat strong { white-space: nowrap; }
+
+      .pill:hover { background: var(--black); color: var(--white); }
+
+      .nav-actions { display: flex; gap: 8px; }
+
+      /* Type */
+      .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+
+      h1 {
+        font-size: clamp(44px, 6vw, 80px);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+        margin: 0 0 32px;
+      }
+
+      h2 {
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin: 0;
+      }
+
+      h3 {
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        line-height: 1.25;
+        margin: 0 0 12px;
+      }
+
+      p { margin: 0; }
+
+      /* Layout */
+      section {
+        padding: var(--gap) 0;
+        border-top: 1px solid var(--black);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+        align-items: center;
+        gap: 80px;
+        border-top: 0;
+      }
+
+      .hero p {
+        font-size: 21px;
+        max-width: 600px;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 48px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 24px;
+        border: 1px solid var(--black);
+        font-size: 15px;
+        font-weight: 500;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .button.primary { background: var(--black); color: var(--white); }
+      .button.primary:hover { background: var(--white); color: var(--black); }
+      .button.secondary:hover { background: var(--black); color: var(--white); }
+
+      /* Hero card */
+      .hero-card {
+        border: 1px solid var(--black);
+        padding: 32px;
+      }
+
+      .graph-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .dots { display: flex; gap: 6px; }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 1px solid var(--black);
+      }
+
+      .dot:first-child { background: var(--black); }
+
+      .stack-bars {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: end;
+        gap: 16px;
+        height: 200px;
+      }
+
+      .bar-wrap {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 12px;
+        height: 100%;
+      }
+
+      .bar { width: 100%; background: var(--black); }
+
+      .bar-wrap span { font-size: 13px; font-weight: 500; }
+
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid var(--black);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .stat span { font-size: 13px; }
+
+      /* Section intro */
+      .section-intro {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        gap: 64px;
+        margin-bottom: 96px;
+      }
+
+      .section-intro p { font-size: 19px; max-width: 520px; }
+
+      /* Cards */
+      .grid-3,
+      .portfolio-spotlight {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 64px;
+      }
+
+      .feature-card,
+      .solution-card,
+      .portfolio-item {
+        border-top: 1px solid var(--black);
+        padding-top: 32px;
+      }
+
+      .icon {
+        display: block;
+        font-size: 28px;
+        line-height: 1;
+        margin-bottom: 24px;
+      }
+
+      .portfolio-item .tag {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .feature-card p,
+      .solution-card p,
+      .portfolio-item p,
+      .product-card p { font-size: 16px; }
+
+      /* Products */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 64px;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        border-top: 1px solid var(--black);
+        padding-top: 32px;
+      }
+
+      .product-card .tag {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .chip-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 24px;
+      }
+
+      .chip {
+        border: 1px solid var(--black);
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .product-link {
+        margin-top: 24px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .product-link:hover { text-decoration: underline; }
+
+      /* Portfolio choice */
+      .portfolio-choice {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border: 2px solid var(--black);
+      }
+
+      .choice {
+        display: flex;
+        flex-direction: column;
+        padding: 48px 40px;
+        min-height: 320px;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .choice.software { background: var(--black); color: var(--white); }
+      .choice.hardware { background: var(--white); color: var(--black); }
+      .choice.software:hover { background: var(--white); color: var(--black); }
+      .choice.hardware:hover { background: var(--black); color: var(--white); }
+
+      .choice .tag {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+
+      .choice h3 { font-size: 32px; letter-spacing: -0.02em; margin-bottom: 16px; }
+      .choice p { font-size: 16px; max-width: 420px; }
+
+      .choice-link {
+        margin-top: auto;
+        padding-top: 40px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      /* Stack */
+      .layer-matrix {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 64px;
+      }
+
+      .layer-panel .header {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--black);
+      }
+
+      .layer-list { list-style: none; margin: 0; padding: 0; }
+
+      .layer-list li {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--black);
+        font-size: 16px;
+      }
+
+      .highlight-row {
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 80px;
+        margin-top: 120px;
+        align-items: start;
+      }
+
+      .quote-box p {
+        font-size: clamp(24px, 2.6vw, 32px);
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+      }
+
+      .mini-list { list-style: none; margin: 0; padding: 0; }
+
+      .mini-list li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--black);
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      .mini-list li:first-child { border-top: 1px solid var(--black); }
+
+      /* Contact */
+      .contact-card {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 80px;
+        align-items: end;
+      }
+
+      .contact-card h3 {
+        font-size: clamp(32px, 4vw, 48px);
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        margin-bottom: 32px;
+      }
+
+      .contact-card p { font-size: 17px; max-width: 560px; }
+
+      .contact-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--black);
+        color: var(--white);
+        padding: 48px 0;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        :root { --gap: 96px; }
+
+        .hero,
+        .section-intro,
+        .highlight-row,
+        .contact-card,
+        .grid-3,
+        .grid-2,
+        .layer-matrix,
+        .portfolio-spotlight,
+        .portfolio-choice { grid-template-columns: 1fr; }
+
+        .choice { padding: 32px 24px; min-height: 0; }
+        .choice h3 { font-size: 26px; }
+
+        .hero, .highlight-row, .contact-card { gap: 56px; }
+        .grid-3, .grid-2, .portfolio-spotlight, .layer-matrix { gap: 48px; }
+        .section-intro { gap: 24px; margin-bottom: 56px; }
+        .highlight-row { margin-top: 72px; }
+
+        .nav-links { display: none; }
+        .hero p { font-size: 18px; }
+        .hero-card { padding: 24px; }
+        .stat strong { font-size: 17px; }
+        .pill { padding: 8px 12px; font-size: 11px; }
+      }
+
+      @media (max-width: 480px) {
+        .brand span { display: none; }
+        .nav-actions { gap: 6px; }
+        .pill { padding: 8px 10px; }
+      }
+      footer .policy-links { margin-top: 10px; }
+      footer .policy-links a { text-decoration: underline; text-underline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="#top" class="brand" aria-label="QuantaPrism home">
+          <img class="brand-mark" src="assets/quantaprism.png" alt="QuantaPrism logo" />
+          <span>QuantaPrism</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#products">Products</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#ai">AI</a>
+          <a href="#stack">Stack</a>
+          <a href="#solutions">Solutions</a>
+          <a href="#telemetry">Telemetry</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="products.html" class="pill" aria-label="View QuantaPrism products">Products</a>
+          <a href="#portfolio" class="pill" aria-label="View software and hardware portfolios">Portfolios</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="container">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Software, AI &amp; hardware engineering company</div>
+          <h1>Resilient networking software, AI products, and hardware design.</h1>
+          <p>
+            QuantaPrism helps enterprises, cloud operators, and networking teams design,
+            validate, and optimize the software stack behind modern networks — from silicon-facing
+            physical interfaces to application-aware routing and policy enforcement.
+            We turn that expertise into products you can use in your browser: CinefyAI,
+            OSifyAI, NetifyAI, ShowifyAI, ScormifyAI, CodifyAI, BookifyAI, and KernelifyAI.
+            On the hardware side, we design the boards behind connected products — board design,
+            IoT devices, System on Chip (SoC) platforms, and PCB design, including AI-assisted PCB design.
+          </p>
+          <div class="cta-row">
+            <a class="button primary" href="#products">Our products</a>
+            <a class="button secondary" href="#portfolio">Portfolios</a>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Networking stack overview">
+          <div class="graph">
+            <div class="graph-header">
+              <span>Network Stack</span>
+              <div class="dots" aria-hidden="true">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+            </div>
+            <div class="stack-bars" aria-label="Network stack bars">
+              <div class="bar-wrap"><div class="bar" style="height: 28%"></div><span>L1</span></div>
+              <div class="bar-wrap"><div class="bar" style="height: 42%"></div><span>L2</span></div>
+              <div class="bar-wrap"><div class="bar" style="height: 64%"></div><span>L3</span></div>
+              <div class="bar-wrap"><div class="bar" style="height: 86%"></div><span>L4</span></div>
+              <div class="bar-wrap"><div class="bar" style="height: 100%"></div><span>Ops</span></div>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat">
+              <strong>Layer 1-4</strong>
+              <span>Full-stack networking</span>
+            </div>
+            <div class="stat">
+              <strong>SONiC</strong>
+              <span>Open networking</span>
+            </div>
+            <div class="stat">
+              <strong>FRR</strong>
+              <span>Routing expertise</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="products">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">Products</div>
+            <h2>Six products built from our networking, Linux, and AI skills.</h2>
+          </div>
+          <p>
+            Each product opens right here on quantaprism.com.
+            Private AI: your files and data are never sent to outside
+            AI services or used to train AI models. Your files and results are deleted 1 hour after each job finishes.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">▶</div>
+            <span class="tag">Generative AI media</span>
+            <h3>CinefyAI</h3>
+            <p>
+              A private AI video studio with six separate studios for songs, stories, animation and avatars,
+              explainers, voice and dubbing, and editing. One sign-in and one credit wallet for all of them.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">Song Studio</span>
+              <span class="chip">Story &amp; Video Studio</span>
+              <span class="chip">Animation &amp; Avatar Studio</span>
+              <span class="chip">Explainer Studio</span>
+              <span class="chip">Voice &amp; Dubbing Studio</span>
+              <span class="chip">Edit &amp; Publish</span>
+              <span class="chip">Indian languages</span>
+              <span class="chip">Private AI</span>
+            </div>
+            <a class="product-link" href="products.html#cinefy-studios">See the CinefyAI studios →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">▣</div>
+            <span class="tag">Network OS builds</span>
+            <h3>OSifyAI (ONIE Bare-Metal Build Lab)</h3>
+            <p>
+              Build network operating system images as ONIE installers from the web, a REST API or a CLI,
+              then boot-test them in a QEMU virtual switch — with build times reported per module.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">ONIE</span>
+              <span class="chip">Bazel</span>
+              <span class="chip">Linux kernel &amp; BusyBox</span>
+              <span class="chip">FRR</span>
+              <span class="chip">Debian / Ubuntu / OpenWrt</span>
+              <span class="chip">FreeRTOS</span>
+              <span class="chip">QEMU boot test</span>
+              <span class="chip">REST API &amp; CLI</span>
+            </div>
+            <a class="product-link" href="product.html?id=aibuildos">Open OSifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">◈</div>
+            <span class="tag">Network testing</span>
+            <h3>NetifyAI (VPP-FRR RFC Sandbox Lab)</h3>
+            <p>
+              Design network topologies, deploy them as FRR / VPP sandboxes, and test them against RFC
+              sections, with generated configuration, traffic tests, an AI debug agent, and PDF / JSON reports.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">Topology design</span>
+              <span class="chip">FRR &amp; VPP config</span>
+              <span class="chip">RFC conformance</span>
+              <span class="chip">TRex traffic</span>
+              <span class="chip">Kubernetes &amp; Multus</span>
+              <span class="chip">MPLS / VPN</span>
+              <span class="chip">AI debug agent</span>
+            </div>
+            <a class="product-link" href="product.html?id=ixflextopology">Open NetifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">◉</div>
+            <span class="tag">AI product demos</span>
+            <h3>ShowifyAI</h3>
+            <p>
+              Give it your website: it explores the features and makes a narrated demo video with subtitles,
+              a tutorial and a PDF guide, plus a live chat bot for your visitors.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">Automatic site exploration</span>
+              <span class="chip">AI narration</span>
+              <span class="chip">Subtitles</span>
+              <span class="chip">Tutorials &amp; PDF guides</span>
+              <span class="chip">Live chat bot</span>
+              <span class="chip">Private AI</span>
+            </div>
+            <a class="product-link" href="product.html?id=demobot-ai">Open ShowifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">✎</div>
+            <span class="tag">AI academy</span>
+            <h3>ScormifyAI</h3>
+            <p>
+              Your own AI academy: type a topic and get a complete course with lessons, quizzes, flashcards and
+              narration, then invite students and track their progress and certificates.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">AI course planning</span>
+              <span class="chip">Lessons &amp; quizzes</span>
+              <span class="chip">Flashcards</span>
+              <span class="chip">AI narration</span>
+              <span class="chip">Student progress</span>
+              <span class="chip">Certificates</span>
+              <span class="chip">Private AI</span>
+            </div>
+            <a class="product-link" href="product.html?id=demobot-acadtutorial">Open ScormifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">⌘</div>
+            <span class="tag">AI coding</span>
+            <h3>CodifyAI</h3>
+            <p>
+              Describe a task and get working, tested code in Python, Go, JavaScript/TypeScript, Java or C/C++; find and fix bugs, trace how a codebase flows and see its architecture as diagrams.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">Code from text</span>
+              <span class="chip">Bug finding &amp; fixes</span>
+              <span class="chip">Code-flow tracing</span>
+              <span class="chip">Architecture diagrams</span>
+              <span class="chip">Safe sandbox runs</span>
+              <span class="chip">Private AI</span>
+            </div>
+            <a class="product-link" href="product.html?id=codifyai">Open CodifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">❦</div>
+            <span class="tag">AI publishing</span>
+            <h3>BookifyAI</h3>
+            <p>
+              Turn a topic, a PDF or a SCORM course into a book, and get a ready-to-upload Kindle kit: the EPUB eBook, the print interior and cover PDFs, and the listing details for Amazon KDP.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">Book from a topic</span>
+              <span class="chip">PDF &amp; SCORM import</span>
+              <span class="chip">Kindle EPUB</span>
+              <span class="chip">Paperback PDFs</span>
+              <span class="chip">Cover designs</span>
+              <span class="chip">Private AI</span>
+            </div>
+            <a class="product-link" href="product.html?id=bookifyai">Open BookifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">⚙</div>
+            <span class="tag">Linux kernel &amp; networking</span>
+            <h3>KernelifyAI (Kernel Debug &amp; VPP-FRR Packet Trace Lab)</h3>
+            <p>
+              Trace packets through the Linux kernel and relate them to FRR (OSPF, BGP, BFD) and VPP: see every kernel function a packet passes, the daemon that receives it and why it is dropped. Debug live kernels with gdb, kgdb, ftrace and bpftrace, build and debug your own kernel module in the lab, capture crashes with kdump as on a server, and analyse oopses, dmesg and vmcore memory dumps to the faulting source line.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">Kernel packet tracing</span>
+              <span class="chip">FRR OSPF / BGP / BFD packets</span>
+              <span class="chip">VPP &amp; linux-cp packets</span>
+              <span class="chip">ftrace, kprobe &amp; bpftrace traces</span>
+              <span class="chip">Live gdb &amp; kgdb</span>
+              <span class="chip">vmcore &amp; dmesg analysis</span>
+              <span class="chip">Your own module, built and debugged</span>
+              <span class="chip">kdump crash capture</span>
+              <span class="chip">Kernels 5.10 to 7.3</span>
+            </div>
+            <a class="product-link" href="product.html?id=kernelifyai">Open KernelifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">₹</div>
+            <span class="tag">Savings &amp; investing</span>
+            <h3>InvestifyAI</h3>
+            <p>
+              Learn how saving and investing work, in plain words and pictures: calculators for SIPs, step-up SIPs, lump sums and compounding on your own numbers, and guides to demat accounts, index funds, costs, tax on shares and the warning signs of scams. Comparisons with live bank, fund and gold data are coming soon, once the data owners agree. For learning only, not investment advice.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">SIP &amp; step-up SIP calculators</span>
+              <span class="chip">Compounding explained</span>
+              <span class="chip">Demat &amp; SIP guides</span>
+              <span class="chip">Tax on shares</span>
+              <span class="chip">Scam warning signs</span>
+              <span class="chip">English, Hindi, Tamil</span>
+            </div>
+            <a class="product-link" href="product.html?id=investifyai">Open InvestifyAI →</a>
+          </article>
+
+          <article class="product-card">
+            <div class="icon" aria-hidden="true">✚</div>
+            <span class="tag">Stretching &amp; posture</span>
+            <h3>FlexifyAI</h3>
+            <p>
+              A stretching and posture coach in your browser: your camera's 33 body points in 3D check each stretch as you hold it and give simple form hints, with step-by-step lessons on the spine. The video never leaves your device. A learning aid, not medical advice.
+            </p>
+            <div class="chip-wrap" aria-label="Skills">
+              <span class="chip">33-point 3D pose</span>
+              <span class="chip">Live form hints</span>
+              <span class="chip">Posture coach</span>
+              <span class="chip">Spine lessons</span>
+              <span class="chip">Video stays on your device</span>
+            </div>
+            <a class="product-link" href="product.html?id=flexifyai">Open FlexifyAI →</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="portfolio">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">Portfolio</div>
+            <h2>Customer-focused solutions across software networking, embedded systems, and AI operations.</h2>
+          </div>
+          <p>
+            QuantaPrism helps customers scale modern networking platforms with reliable Linux integration, routing and switching innovation, automation, and telemetry-driven operations.
+          </p>
+        </div>
+
+        <div class="portfolio-choice">
+          <a class="choice software" href="software-portfolio.html">
+            <span class="tag">Software</span>
+            <h3>Software portfolio</h3>
+            <p>Networking software, Linux and kernel engineering, NOS platforms, automation, telemetry, and AI operations.</p>
+            <span class="choice-link">View software portfolio →</span>
+          </a>
+
+          <a class="choice hardware" href="hardware-portfolio.html">
+            <span class="tag">Hardware</span>
+            <h3>Hardware portfolio</h3>
+            <p>Board design, IoT devices, System on Chip (SoC) platforms, PCB design, and PCB design using AI. Design only — not manufacturing.</p>
+            <span class="choice-link">View hardware portfolio →</span>
+          </a>
+        </div>
+
+        <div class="eyebrow" style="margin-top: 120px">Software highlights</div>
+
+        <div class="portfolio-spotlight">
+          <article class="portfolio-item">
+            <span class="tag">Routing</span>
+            <h3>Datacenter and Fabric</h3>
+            <p>High-performance switching, MPLS, segment routing, VXLAN, and policy-rich topology design for modern infrastructure.</p>
+          </article>
+
+          <article class="portfolio-item">
+            <span class="tag">Platform</span>
+            <h3>Embedded Linux</h3>
+            <p>Board bring-up, bootloader integration, ARM support, device drivers, and Linux user-space portability for production hardware.</p>
+          </article>
+
+          <article class="portfolio-item">
+            <span class="tag">Automation</span>
+            <h3>Telemetry and AI</h3>
+            <p>YANG, Netconf, OpenConfig, gNMI, gRPC, AI-assisted operations, and Python-driven automation for observability.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="expertise">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">Core expertise</div>
+            <h2>Modern networking software built for production.</h2>
+          </div>
+          <p>
+            From physical media and switching logic to routing policy, service delivery, and network operations,
+            we engineer the control plane, data plane interfaces, and operational tooling that keep networks stable and observable.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">↔</div>
+            <h3>Layer 1 to Layer 4</h3>
+            <p>
+              Expertise across physical connectivity, L2 switching, L3 routing, policy, and transport-aware
+              service logic with a focus on performance and deterministic behavior.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">▣</div>
+            <h3>Customer OS / Network OS</h3>
+            <p>
+              Operating system integration and orchestration for customer environments, network appliances,
+              and software-defined network stacks that need long-term maintainability.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">◎</div>
+            <h3>Routing stack strategy</h3>
+            <p>
+              Architecture and optimization for routing stacks, protocol behavior, route policy, and control
+              plane resiliency across scale and multi-vendor deployments.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="ai">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">AI &amp; platform engineering</div>
+            <h2>The skills behind our products.</h2>
+          </div>
+          <p>
+            Our products combine open AI models, browser and network automation, and Kubernetes-hosted
+            services that we build, run, and operate ourselves.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">♪</div>
+            <h3>Generative AI, speech &amp; video</h3>
+            <p>
+              Original songs, text-to-video and storyboards, animation, talking avatars, explainers, dubbing,
+              voice-overs and podcasts in Indian languages, with private AI.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">⚙</div>
+            <h3>AI agents &amp; automation</h3>
+            <p>
+              AI agents that explore websites, explain network test failures and recover
+              setups, write tutorials and guides, and answer visitors as a live chat bot.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">⧉</div>
+            <h3>Build, test &amp; SaaS platforms</h3>
+            <p>
+              Bazel-based NOS image builds with ONIE installers and QEMU boot tests, FRR / VPP sandboxes on Kubernetes with
+              Multus, RFC conformance and TRex traffic testing, plus sign-in, credits, and online payments.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">Stack coverage</div>
+            <h2>Full network software stack across the operating model.</h2>
+          </div>
+        </div>
+
+        <div class="layer-matrix">
+          <div class="layer-panel">
+            <div class="header">Data plane & transport</div>
+            <ul class="layer-list">
+              <li>Layer 1: physical interfaces, optics, link health, timing, and signal integrity</li>
+              <li>Layer 2: VLANs, bridging, switching, spanning tree, link aggregation, and loop prevention</li>
+              <li>Layer 3: BGP, OSPF, routing policy, route learning, and path selection</li>
+              <li>Layer 4: service-awareness, flow handling, policy, and traffic optimization</li>
+            </ul>
+          </div>
+
+          <div class="layer-panel">
+            <div class="header">Operating system & control plane</div>
+            <ul class="layer-list">
+              <li>Customer operating system design and hardening across networking platforms</li>
+              <li>Network OS integration for packet forwarding, control logic, and service lifecycle</li>
+              <li>Linux kernel tuning for networking behavior, performance, and observability</li>
+              <li>Cross-platform compatibility for modern programmable network systems</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="highlight-row">
+          <div class="quote-box">
+            <p>
+              “A strong networking stack is not just routing tables and ports — it is dependable behavior,
+              measurable telemetry, and operational clarity from silicon to service.”
+            </p>
+          </div>
+
+          <ul class="mini-list">
+            <li>SONiC contribution</li>
+            <li>FRR integration</li>
+            <li>Linux Kernel participation</li>
+            <li>Open network ecosystem</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="solutions">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">Solutions</div>
+            <h2>Network solutions designed for scale, trust, and automation.</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="solution-card">
+            <div class="icon" aria-hidden="true">✦</div>
+            <h3>Routing stack modernization</h3>
+            <p>
+              Design and optimization of routing implementations for BGP, policy control, convergence, and scale-out deployments.
+            </p>
+          </article>
+
+          <article class="solution-card">
+            <div class="icon" aria-hidden="true">⌁</div>
+            <h3>OS and platform enablement</h3>
+            <p>
+              Platform bring-up, feature enablement, and operational support across customer OS and network OS environments.
+            </p>
+          </article>
+
+          <article class="solution-card">
+            <div class="icon" aria-hidden="true">◌</div>
+            <h3>Network visibility & automation</h3>
+            <p>
+              Tools and workflows that connect devices, telemetry, and configuration into a unified view for faster troubleshooting.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="telemetry">
+        <div class="section-intro">
+          <div>
+            <div class="eyebrow">Visualization & configuration</div>
+            <h2>OpenConfig and telemetry-driven network management.</h2>
+          </div>
+          <p>
+            Transform device state into actionable visibility with model-driven configuration, real-time telemetry,
+            and automation that fits modern network operations.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">◫</div>
+            <h3>OpenConfig</h3>
+            <p>
+              Model-based device configuration for consistent, vendor-neutral network management and automation workflows.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">▤</div>
+            <h3>Telemetry</h3>
+            <p>
+              Real-time device health and flow visibility to understand behavior, detect degradation, and protect service continuity.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="icon" aria-hidden="true">⟡</div>
+            <h3>Visualization</h3>
+            <p>
+              Operational dashboards and interfaces that simplify complex network state into clear, actionable intelligence.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="contact-card">
+          <div>
+            <div class="eyebrow">QuantaPrism</div>
+            <h3>Software networking expertise and AI products for modern infrastructure.</h3>
+            <p>
+              Active contributor to SONiC, FRR, and the Linux Kernel ecosystem, with a focus on routing stack,
+              platform enablement, and reliable device configuration and telemetry systems — and the team behind
+              CinefyAI, OSifyAI, NetifyAI, ShowifyAI, ScormifyAI, CodifyAI, BookifyAI, and KernelifyAI.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="button primary" href="mailto:quantaprism.network@gmail.com">quantaprism.network@gmail.com</a>
+            <a class="button secondary" href="https://www.quantaprism.com" target="_blank" rel="noreferrer">quantaprism.com</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © 2026 QuantaPrism. Software networking expertise across Layer 1 to Layer 4, and AI products.
+        <nav class="policy-links" aria-label="Policies"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></nav>
+      </div>
+    </footer>
+    <script src="products.js"></script>
+    <script>window.qpMarkComingSoon();</script>
+  </body>
+</html>
