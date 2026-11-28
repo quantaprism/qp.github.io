@@ -1,68 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Refund and cancellation policy for QuantaPrism plans and credits." />
-    <title>QuantaPrism | Refund Policy</title>
-    <link rel="stylesheet" href="assets/policy.css" />
-  </head>
-  <body>
-    <header>
-      <div class="container nav">
-        <a href="index.html" class="brand" aria-label="QuantaPrism home">
-          <img src="assets/quantaprism.png" alt="" />
-          <span>QuantaPrism</span>
-        </a>
-        <nav class="nav-links" aria-label="Policies">
-          <a href="products.html">Products</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="refund.html" aria-current="page">Refunds</a>
-          <a href="contact.html">Contact</a>
-        </nav>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuantaPrism | Refunds</title>
+  <meta name="description" content="How Quantaprism Network (OPC) Pvt Ltd refunds unused plans and credits.">
+  <meta name="theme-color" content="#07111F">
+  <link rel="icon" href="assets/quanta-logo.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink: #07111f;
+      --paper: #f4f7fb;
+      --card: #ffffff;
+      --muted: #4c5d73;
+      --line: rgba(7, 17, 31, 0.12);
+      --cyan: #7dd3fc;
+      --teal: #5eead4;
+      --violet: #a78bfa;
+      --font: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    a:hover { text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    img { max-width: 100%; display: block; }
+    h1, h2, p { margin: 0; overflow-wrap: break-word; }
+    .container { width: min(760px, calc(100vw - 40px)); margin: 0 auto; }
+    .wide { width: min(1120px, calc(100vw - 40px)); }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(244, 247, 251, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .spectrum { height: 3px; background: linear-gradient(90deg, var(--cyan), var(--teal), var(--violet)); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -0.03em; font-size: 18px; text-decoration: none; }
+    .brand img { width: 36px; height: 36px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 14px; }
+    .nav-links a { text-decoration: none; }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+    .pill { display: inline-flex; align-items: center; border: 1px solid var(--ink); padding: 8px 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+    .pill:hover { background: var(--ink); color: #fff; }
+    main { padding: 64px 0 80px; }
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    h1 { font-size: clamp(32px, 8vw, 56px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 700; max-width: 12em; }
+    .updated { margin-top: 16px; color: var(--muted); }
+    .lead { margin-top: 28px; font-size: 19px; }
+    article { margin-top: 40px; display: grid; gap: 28px; }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px 26px; min-width: 0; }
+    h2 { font-size: 22px; letter-spacing: -0.02em; font-weight: 600; margin-bottom: 8px; }
+    section p + p { margin-top: 10px; }
+    .links { margin-top: 28px; color: var(--muted); }
+    .links a { font-weight: 600; color: var(--ink); }
+    footer { background: var(--ink); color: #d5deea; padding: 36px 0; font-size: 13px; }
+    footer .wide { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    footer a { color: #d5deea; }
+    @media (max-width: 800px) {
+      .container, .wide { width: auto; margin: 0; padding-left: 20px; padding-right: 20px; }
+      .nav { flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; min-height: 0; }
+      .nav-links { width: 100%; }
+      main { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="spectrum"></div>
+    <div class="container wide nav">
+      <a class="brand" href="index.html">
+        <img src="assets/quanta-logo.svg" alt="">
+        QuantaPrism
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="refund.html" aria-current="page">Refunds</a>
+      </nav>
+      <a class="pill" href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="eyebrow">Refunds</div>
+    <h1>Unused purchases, returned simply.</h1>
+    <p class="updated">Last updated: 28 November 2026</p>
+    <p class="lead">Quantaprism Network (OPC) Pvt Ltd, Bangalore, Karnataka, India, sells the plans and credits on QuantaPrism. This page says when money or credits come back.</p>
+
+    <article>
+      <section>
+        <h2>If a job fails</h2>
+        <p>When a job fails, or we interrupt it, the credits for that job return to your balance on their own. You do not need to ask.</p>
+      </section>
+
+      <section>
+        <h2>If you have not used it</h2>
+        <p>Ask within 7 days of purchase. We refund the unused part of a plan or a credit pack. Credits you already used are not refunded. Free bonus credits are not refunded.</p>
+        <p>A duplicate or wrong charge is refunded in full.</p>
+      </section>
+
+      <section>
+        <h2>How to ask</h2>
+        <p>Email <a href="mailto:support@quantaprism.com">support@quantaprism.com</a> from the address on your account. Include the payment ID from your payment history. We confirm within 2 working days.</p>
+        <p>Approved refunds go back through Razorpay to the original payment method. Banks usually take 5 to 7 working days.</p>
+      </section>
+
+      <section>
+        <h2>Plans do not renew</h2>
+        <p>A plan ends when its period ends. There is nothing to cancel. Top-up credits do not expire.</p>
+      </section>
+
+      <section>
+        <h2>Contact</h2>
+        <p>Quantaprism Network (OPC) Pvt Ltd<br>Bangalore, Karnataka, India</p>
+        <p><a href="mailto:support@quantaprism.com">support@quantaprism.com</a></p>
+        <p>Monday to Friday, 10:00–18:00 IST. The full details are on the <a href="contact.html">contact page</a>.</p>
+      </section>
+    </article>
+
+    <p class="links">How you use the products is in the <a href="terms.html">terms</a>. What we keep is in the <a href="privacy.html">privacy policy</a>.</p>
+  </main>
+
+  <footer>
+    <div class="container wide">
+      <div>© 2026 Quantaprism Network (OPC) Pvt Ltd.</div>
+      <div>
+        <a href="terms.html">Terms</a>
+        · <a href="privacy.html">Privacy</a>
+        · <a href="refund.html">Refunds</a>
+        · <a href="contact.html">Contact</a>
       </div>
-    </header>
-
-    <main class="container">
-      <div class="eyebrow">Legal</div>
-      <h1>Refund and Cancellation Policy</h1>
-      <p class="updated">Last updated: 23 October 2026</p>
-
-      <p>This policy covers purchases of plans and credits for CinefyAI, OSifyAI, NetifyAI, ShowifyAI, ScormifyAI, CodifyAI, BookifyAI and KernelifyAI, sold by <mark class="fill">[Legal business name]</mark>.</p>
-
-      <h2>Failed jobs: automatic</h2>
-      <p>If a job fails, or is interrupted by a restart on our side, the credits it used are returned to your balance automatically.
-      You do not need to ask.</p>
-
-      <h2>Unused purchases: within 7 days</h2>
-      <ul>
-        <li>You can request a refund of an <strong>unused</strong> top-up credit pack or plan within <strong>7 days</strong> of purchase.</li>
-        <li>For a plan, the refund covers its credits that have not been used. In NetifyAI, the unused part of a credit purchase is refunded. In ShowifyAI and ScormifyAI, a plan's unused demos or course generations and a pack's unused credits are refunded pro rata. In CodifyAI, BookifyAI and KernelifyAI, a plan's unused monthly credits and a pack's unused credits are refunded pro rata.</li>
-        <li>Free bonus credits you claimed are not refundable.</li>
-        <li>Credits that have already been used are not refundable.</li>
-        <li>Duplicate or wrong charges are always refunded in full.</li>
-      </ul>
-
-      <h2>How to request a refund</h2>
-      <p>Email <a href="mailto:support@quantaprism.com">support@quantaprism.com</a> from the email address of your account, with the payment ID shown in your payment history. We confirm within
-      2 working days.</p>
-
-      <h2>When you get the money</h2>
-      <p>Approved refunds go back to the original payment method through Razorpay and usually reach you in 5–7 working days, depending on
-      your bank.</p>
-
-      <h2>Cancellation</h2>
-      <p>Plans do not renew automatically, so there is nothing to cancel: a plan simply ends at the end of its period. Top-up credits never expire.</p>
-
-      <div class="notice"><strong>Demo mode.</strong> While payments run in Razorpay test mode, no real money is charged, so there is nothing to refund.</div>
-    </main>
-
-    <footer>
-      <div class="container">
-        <span>© 2026 QuantaPrism Network.</span>
-        <span><a href="terms.html">Terms</a> <a href="privacy.html">Privacy</a> <a href="refund.html">Refunds</a> <a href="contact.html">Contact</a></span>
-      </div>
-    </footer>
-  </body>
+    </div>
+  </footer>
+</body>
 </html>
