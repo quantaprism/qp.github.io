@@ -217,6 +217,17 @@
 
     section { padding: 96px 0; }
 
+    .learn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .learn-card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; color: inherit; text-decoration: none; }
+    .learn-card:hover { border-color: var(--ink); }
+    .learn-card h3 { font-size: 18px; margin: 0 0 6px; }
+    .learn-card p { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+    .learn-card span { font-weight: 600; font-size: 14px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+    .plan { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--card); }
+    .plan strong { display: block; font-size: 22px; letter-spacing: -0.02em; }
+    .plan em { display: block; font-style: normal; color: var(--muted); font-size: 14px; margin-top: 4px; }
+    .plan-notes { color: var(--muted); font-size: 15px; margin-top: 16px; max-width: 760px; }
     .section-head { max-width: 640px; margin-bottom: 40px; }
     .section-head p { margin-top: 16px; color: var(--muted); font-size: 18px; }
 
@@ -387,6 +398,7 @@
         QuantaPrism
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#learning">Kids Library</a>
         <a href="#work">Work</a>
         <a href="products.html">Products</a>
         <a href="software-portfolio.html">Software</a>
@@ -406,7 +418,7 @@
           <p>QuantaPrism engineers the stack behind modern networks, the boards inside connected products, and tools you open in a browser.</p>
           <div class="cta-row">
             <a class="button primary" href="products.html">See the products</a>
-            <a class="button secondary" href="#picture">See the picture</a>
+            <a class="button secondary" href="#learning">Kids Library and prices</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -433,6 +445,28 @@
         </div>
       </div>
     </div>
+
+    <section id="learning">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Kids Library and plans</div>
+          <h2>What you can buy from us.</h2>
+          <p>Kids Library is our learning website for young children. A parent signs in with a free QuantaPrism account; the first book of every topic is free in every language, and a plan opens every book.</p>
+        </div>
+        <div class="learn-grid">
+          <a class="learn-card" href="https://kids.quantaprism.com/">
+            <h3>Kids Library</h3>
+            <p>Read-along picture books, rhymes, phonics and words for young children, in 14 languages, with an English line under every page. New books every month.</p>
+            <span>kids.quantaprism.com →</span>
+          </a>
+        </div>
+        <div class="plans" aria-label="Plan prices">
+          <div class="plan"><strong>₹99</strong><em>Kids Library for 30 days · US$2 outside India</em></div>
+          <div class="plan"><strong>₹999</strong><em>Kids Library for a year · US$20 outside India</em></div>
+        </div>
+        <p class="plan-notes">Plans are paid once through Razorpay and do not renew on their own. Access opens right after payment on the same QuantaPrism account; nothing is shipped. See the <a href="terms.html">terms</a> and the <a href="refund.html">refund and cancellation policy</a>, or write to <a href="mailto:support@quantaprism.com">support@quantaprism.com</a>.</p>
+      </div>
+    </section>
 
     <section id="work">
       <div class="container">
