@@ -295,7 +295,7 @@
       function cardFor(product) {
         const open = (product.url || product.link) && !product.comingSoon;
         const card = el(open ? "a" : "article", "card" + (open ? "" : " soon"));
-        if (open) card.href = product.url ? "product.html?id=" + encodeURIComponent(product.id) : product.link;
+        if (open) card.href = product.url || product.link;
         card.appendChild(iconFor(product.id));
         card.appendChild(el("div", "status", open ? "Open" : "Coming soon"));
         card.appendChild(el("h3", "", shortName(product.name)));
@@ -326,12 +326,19 @@
       const studios = window.QP_PRODUCT_CATEGORIES.find((c) => c.id === "cinefy-studios");
       const hardware = window.QP_PRODUCT_CATEGORIES.find((c) => c.id === "hardware");
 
+      // Only Kids Library is released and sold now; the other products are listed as coming later, without links.
+      addGroup("open", "Open now", "Ready to use in the browser.", [{
+        id: "kids-library",
+        name: "Kids Library",
+        url: "https://kids.quantaprism.com/",
+        line: "Read-along picture books for young children in 14 languages. First book of every topic free; ₹99 for 30 days or ₹999 for a year.",
+      }]);
+      const later = (list) => list.map((p) => Object.assign({}, p, { comingSoon: true }));
       if (software) {
-        addGroup("open", "Open now", "Ready to use in the browser.", software.products.filter((p) => !p.comingSoon));
-        addGroup("soon", "Coming soon", "Named here so the catalog is clear. They are not open yet.", software.products.filter((p) => p.comingSoon));
+        addGroup("soon", "Coming soon", "Named here so the catalog is clear. They are not open or sold yet.", later(software.products));
       }
       if (studios) {
-        addGroup("studios", "Inside CinefyAI", "Six studios. One sign-in, one credit wallet, one media library.", studios.products);
+        addGroup("studios", "Inside CinefyAI (coming soon)", "Six studios. Not open or sold yet.", later(studios.products));
       }
 
       if (hardware && hardware.more) {

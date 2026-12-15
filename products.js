@@ -1,4 +1,4 @@
-// QuantaPrism product catalog, shared by products.html (the list) and open.html
+// QuantaPrism product catalog, used by products.html (the list)
 // (one product, framed). To add a product, add an entry to its category's
 // `products`; to add a category, add an object to the list. A product with a `url`
 // opens inside the site; one with only `link` opens that page instead; one with
@@ -194,18 +194,6 @@ window.QP_PRODUCT_CATEGORIES = [
     products: [],
   },
 ];
-
-// On pages with hard-coded "Open ..." links, shows "Coming soon" in place of the link.
-window.qpMarkComingSoon = function () {
-  for (const link of document.querySelectorAll('a[href^="open.html?id="]')) {
-    const found = window.qpFindProduct(new URLSearchParams(link.search).get("id"));
-    if (!found || !found.product.comingSoon) continue;
-    const soon = document.createElement("span");
-    soon.className = "product-link";
-    soon.textContent = "Coming soon";
-    link.replaceWith(soon);
-  }
-};
 
 window.qpFindProduct = function (id) {
   for (const category of window.QP_PRODUCT_CATEGORIES) {
