@@ -10,7 +10,7 @@
 //
 // Payments: "test" while Razorpay runs in test mode (no real money); the product
 // pages then show a demo-mode banner. Set to "live" once the Razorpay account is activated.
-window.QP_PAYMENTS_MODE = "test";
+window.QP_PAYMENTS_MODE = "live"; // Razorpay live since 2026-12-16
 
 window.QP_PRODUCT_CATEGORIES = [
   {

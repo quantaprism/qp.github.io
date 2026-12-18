@@ -326,12 +326,17 @@
       const studios = window.QP_PRODUCT_CATEGORIES.find((c) => c.id === "cinefy-studios");
       const hardware = window.QP_PRODUCT_CATEGORIES.find((c) => c.id === "hardware");
 
-      // Only Kids Library is released and sold now; the other products are listed as coming later, without links.
+      // Kids Library and Learn coding are released and sold now (owner 2026-12-18); the other products are listed as coming later, without links.
       addGroup("open", "Open now", "Ready to use in the browser.", [{
         id: "kids-library",
         name: "Kids Library",
         url: "https://kids.quantaprism.com/",
         line: "Read-along picture books for young children in 14 languages. First book of every topic free; ₹99 for 30 days or ₹999 for a year; printable PDF books ₹49 each.",
+      }, {
+        id: "learn-coding",
+        name: "Learn coding",
+        url: "https://learncode.quantaprism.com/",
+        line: "Coding for children in the browser: Python drawing, web pages, pixel art, animation, games and music. First lesson of every course free; ₹99 for 30 days or ₹999 for a year.",
       }]);
       const later = (list) => list.map((p) => Object.assign({}, p, { comingSoon: true }));
       if (software) {
