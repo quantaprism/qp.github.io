@@ -229,6 +229,8 @@
     .kids-card .today-langs { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; }
     .kids-card .today-langs a { color: var(--muted); }
     .kids-card .today-langs a:hover { color: var(--ink); }
+    .free-today { margin-top: 14px; color: var(--muted); font-size: 15px; }
+    .free-today a { color: var(--ink); }
     .kids-card .kids-site { font-weight: 600; font-size: 14px; color: inherit; text-decoration: none; }
     .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
     .plan { border: 1px solid var(--line); border-radius: 18px; padding: 20px; background: var(--card); }
@@ -405,7 +407,7 @@
         QuantaPrism
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#learning">Kids Library</a>
+        <a href="https://kids.quantaprism.com/">Kids Library</a>
         <a href="https://learncode.quantaprism.com/">Learn coding</a>
         <a href="https://ai.quantaprism.com/">AI Lab</a>
         <a href="https://blocks.quantaprism.com/">Blocks</a>
@@ -431,6 +433,7 @@
             <a class="button secondary" href="#learning">Kids Library and prices</a>
             <a class="button secondary" href="https://kids.quantaprism.com/today">Today&rsquo;s free story</a>
           </div>
+          <p class="free-today">Free every day, no sign-in: <a href="https://kids.quantaprism.com/today">a Kids story</a> · <a href="https://learncode.quantaprism.com/today">a coding lesson</a> · <a href="https://ai.quantaprism.com/today">an AI Lab lesson</a> · <a href="https://blocks.quantaprism.com/today">a Blocks puzzle</a></p>
         </div>
         <div class="hero-visual">
           <img src="assets/quantaprism.png" alt="Glass prism formed around the letter Q, in cyan, teal, and violet.">
@@ -468,24 +471,26 @@
           <div class="learn-card kids-card">
             <h3><a href="https://kids.quantaprism.com/">Kids Library</a></h3>
             <p>Read-along picture books, rhymes, phonics and words for young children, in 14 languages, with an English line under every page. New books every month.</p>
-            <p class="today-line"><a class="button primary today-btn" href="https://kids.quantaprism.com/today">Today&rsquo;s free story</a> A new picture story every day, read aloud, no sign-in needed.</p>
+            <p class="today-line"><a class="button primary today-btn" href="https://kids.quantaprism.com/today">Today&rsquo;s free story</a> <a class="button secondary today-btn" href="https://youtu.be/c8X4WnXwAx4" target="_blank" rel="noopener">Watch the demo</a> A new picture story every day, read aloud, no sign-in needed.</p>
             <p class="today-langs" aria-label="Today's free story in your language"><a href="https://kids.quantaprism.com/today?lang=en" lang="en">English</a> <a href="https://kids.quantaprism.com/today?lang=hi" lang="hi">हिन्दी</a> <a href="https://kids.quantaprism.com/today?lang=ta" lang="ta">தமிழ்</a> <a href="https://kids.quantaprism.com/today?lang=te" lang="te">తెలుగు</a> <a href="https://kids.quantaprism.com/today?lang=kn" lang="kn">ಕನ್ನಡ</a> <a href="https://kids.quantaprism.com/today?lang=ml" lang="ml">മലയാളം</a> <a href="https://kids.quantaprism.com/today?lang=mr" lang="mr">मराठी</a> <a href="https://kids.quantaprism.com/today?lang=bn" lang="bn">বাংলা</a> <a href="https://kids.quantaprism.com/today?lang=gu" lang="gu">ગુજરાતી</a> <a href="https://kids.quantaprism.com/today?lang=pa" lang="pa">ਪੰਜਾਬੀ</a> <a href="https://kids.quantaprism.com/today?lang=es" lang="es">Español</a> <a href="https://kids.quantaprism.com/today?lang=fr" lang="fr">Français</a> <a href="https://kids.quantaprism.com/today?lang=it" lang="it">Italiano</a> <a href="https://kids.quantaprism.com/today?lang=pt" lang="pt">Português</a></p>
             <a class="kids-site" href="https://kids.quantaprism.com/">kids.quantaprism.com →</a>
           </div>
-          <a class="learn-card" href="https://learncode.quantaprism.com/">
-            <h3>Learn coding</h3>
+          <div class="learn-card kids-card">
+            <h3><a href="https://learncode.quantaprism.com/">Learn coding</a></h3>
             <p>Coding for anyone who wants to learn, in English: 1,100+ lessons in 40 courses, in three levels: Level 1 &middot; Spark (draw with Python, web pages, pixel art, animations, games and music), Level 2 &middot; Grow (Python, web, data, algorithms, Linux) and Level 3 &middot; Master (C, Go, JavaScript, how an operating system works). A real-life example in every lesson and a check that tells you when your code works. New lessons open every month, 3 a month in each course.</p>
-            <span>learncode.quantaprism.com →</span>
-          </a>
-          <a class="learn-card" href="https://ai.quantaprism.com/">
-            <h3>AI Lab</h3>
+            <p class="today-line"><a class="button primary today-btn" href="https://learncode.quantaprism.com/today">Today&rsquo;s free lesson</a> <a class="button secondary today-btn" href="https://youtu.be/rCzqWQTu-mc" target="_blank" rel="noopener">Watch the demo</a> One lesson free for everyone every day, no sign-in needed.</p>
+            <a class="kids-site" href="https://learncode.quantaprism.com/">learncode.quantaprism.com →</a>
+          </div>
+          <div class="learn-card kids-card">
+            <h3><a href="https://ai.quantaprism.com/">AI Lab</a></h3>
             <p>How AI works, for anyone who wants to understand it, in English: 1,000 hands-on lessons in 40 courses, in three levels: Level 1 &middot; Sense (pictures, sound and words as numbers, teaching by examples, spotting fakes, staying safe), Level 2 &middot; Learn (neurons, networks, picture and speech AI, fairness, Python with numpy) and Level 3 &middot; Think (transformers, chat assistants, prompts, picture-making AI, safety and society). Every lesson runs in your browser: spot the idea, train it, create with it. New lessons open every month, 3 a month in each course; the release calendar is on the site.</p>
-            <span>ai.quantaprism.com →</span>
-          </a>
+            <p class="today-line"><a class="button primary today-btn" href="https://ai.quantaprism.com/today">Today&rsquo;s free lesson</a> <a class="button secondary today-btn" href="https://youtu.be/TO45-PQoYMc" target="_blank" rel="noopener">Watch the demo</a> One lesson free for everyone every day, no sign-in needed.</p>
+            <a class="kids-site" href="https://ai.quantaprism.com/">ai.quantaprism.com →</a>
+          </div>
           <div class="learn-card kids-card">
             <h3><a href="https://blocks.quantaprism.com/">Blocks</a></h3>
             <p>Block coding puzzles for children, in English: snap bricks together to move, jump, repeat, paint, play music and tell stories. 40 worlds of 25 puzzles in three levels: Level 1 &middot; Snap is open now (14 worlds, 350 puzzles), Level 2 &middot; Stack (from 1 March 2027) and Level 3 &middot; Build (from 1 May 2027) open world by world, and puzzle 1 of each of their worlds is free to try now. A hint when you are stuck, stars for the shortest program, and a free puzzle every day. Runs in the browser; the release calendar is on the site.</p>
-            <p class="today-line"><a class="button primary today-btn" href="https://youtu.be/Y3W7lJqNi4E" target="_blank" rel="noopener">Watch the demo</a> See Blocks in action: a 5-minute video.</p>
+            <p class="today-line"><a class="button primary today-btn" href="https://blocks.quantaprism.com/today">Today&rsquo;s free puzzle</a> <a class="button secondary today-btn" href="https://youtu.be/Y3W7lJqNi4E" target="_blank" rel="noopener">Watch the demo</a> A free puzzle every day, no sign-in needed.</p>
             <a class="kids-site" href="https://blocks.quantaprism.com/">blocks.quantaprism.com →</a>
           </div>
         </div>
@@ -496,11 +501,12 @@
           <div class="plan"><strong>₹99 / ₹999</strong><em>AI Lab for 30 days / a year · US$2 / US$20 outside India</em></div>
           <div class="plan"><strong>₹99 / ₹999</strong><em>Blocks for 30 days / a year · US$2 / US$20 outside India</em></div>
           <div class="plan"><strong>₹2,999</strong><em>Family pack for a year: Kids Library + Learn coding + AI Lab + Blocks for one account · US$60 outside India</em></div>
-          <div class="plan"><strong>Coming soon</strong><em>Kids Library printable PDF books and collections (paused while we add new colouring pages)</em></div>
+          <div class="plan"><strong>₹49</strong><em>Kids Library printable PDF book with colouring and activity pages, one book · US$2 outside India</em></div>
+          <div class="plan"><strong>₹199</strong><em>Kids Library printable PDF collection, 5–6 books in one file · US$5 outside India</em></div>
           <div class="plan"><strong>₹49</strong><em>Learn coding or AI Lab printable workbook (PDF), a unit of 5 lessons · US$2 outside India</em></div>
           <div class="plan"><strong>₹149</strong><em>Learn coding or AI Lab printable workbook (PDF), a whole course · US$4 outside India</em></div>
         </div>
-        <p class="plan-notes">Plans are paid once through Razorpay and do not renew on their own. Access opens right after payment on the same QuantaPrism account; nothing is shipped. Kids Library printable PDF books are paused for now and will be back with new colouring pages. Learn coding and AI Lab printable workbooks are digital downloads too: a lesson’s worksheet comes in its unit’s workbook (single lessons are not sold); the Yearly plan includes 5 free workbooks a month and the Family plan 10 (a whole course counts one per unit not taken yet). See the <a href="terms.html">terms</a> and the <a href="refund.html">refund and cancellation policy</a>, or write to <a href="mailto:support@quantaprism.com">support@quantaprism.com</a>.</p>
+        <p class="plan-notes">Plans are paid once through Razorpay and do not renew on their own. Access opens right after payment on the same QuantaPrism account; nothing is shipped. Kids Library printable PDF books and collections are digital downloads: the Yearly plan includes 5 new books a month and the Family plan 10. Learn coding and AI Lab printable workbooks are digital downloads too: a lesson’s worksheet comes in its unit’s workbook (single lessons are not sold); the Yearly plan includes 5 free workbooks a month and the Family plan 10 (a whole course counts one per unit not taken yet). See the <a href="terms.html">terms</a> and the <a href="refund.html">refund and cancellation policy</a>, or write to <a href="mailto:support@quantaprism.com">support@quantaprism.com</a>.</p>
       </div>
     </section>
 
