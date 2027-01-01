@@ -30,11 +30,11 @@ window.QP_PRODUCT_CATEGORIES = [
       },
       {
         id: "aibuildos",
-        name: "OSifyAI (ONIE Bare-Metal Build Lab)",
+        name: "NetOS Builder (ONIE network OS images)",
         icon: "▣",
-        line: "Build a network operating system image, then boot-test it.",
+        line: "Build network operating system images on your own computer, then boot-test them.",
         summary:
-          "Build network operating system images as ONIE installers from the web, a REST API or a CLI, then boot-test them in a QEMU virtual switch.",
+          "An installable tool that builds network operating system images as ONIE installers on your own computer, from a local web page or a command line, then boot-tests them in a QEMU virtual switch. An update finder spots new upstream versions, builds and tests them, and you approve each update.",
         url: "https://buildos.quantaprism.com/",
         comingSoon: true,
       },
